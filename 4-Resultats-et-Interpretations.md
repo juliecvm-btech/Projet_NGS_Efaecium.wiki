@@ -14,7 +14,7 @@ Le rapport du fichier `E754.CHR` présente un profil caractéristique des techno
 La cause des faibles scores PacBio est intrinsèque à la physique du séquençage en molécule unique, c'est-à-dire le bruit du signal.
 La combinaison des deux technologies est nécessaire car sans PacBio, le génome serait assemblé mais rempli de frameshifts, c'est pourquoi illumina est utilisé pour corriger la séquence finale.
 
-# Résultat du nettoyage avec trimmomatic 
+## 3. Résultat du nettoyage avec trimmomatic 
 
 Les données d'illumina de base sont d'une excellente qualité. Afin que nos données soient correctes, nous avons nettoyé nos données tout de même avec Trimmomatic.
 
@@ -42,4 +42,4 @@ Cet échec technique s'explique par la conjonction de deux facteurs limitants :
 2.  **Des contraintes matérielles (Mémoire RAM)** : L'environnement d'exécution local ne dispose pas des ressources suffisantes pour utiliser des paramètres de correction plus sensibles (et donc plus coûteux en mémoire) qui auraient potentiellement permis de compenser la faible couverture.
 
 **Conclusion :**
-L'assemblage *de novo* n'étant pas réalisable dans ces conditions, nous utiliserons pour la suite des analyses le fichier d'assemblage validé et fourni par l'encadrement : `E754.canu.contigs.fasta`.
+L'assemblage *de novo* n'étant pas réalisable dans ces conditions, nous utiliserons pour la suite des analyses le fichier d'assemblage validé et fourni par l'encadrement : `E754.fasta`.
