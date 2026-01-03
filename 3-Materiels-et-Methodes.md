@@ -45,6 +45,32 @@ Les fichiers traités sont les paires de reads `dat1` et `dat2` (Illumina).
 **Commande exécutée :**
 ```
 # Lancement de Trimmomatic en mode Paired-End (PE)
- java -jar ../software/trimmomatic/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 data/raw/illumina/E745.CHR.paired_dat1.fq.gz data/raw/illumina/E745.CHR.paired_dat2.fq.gz results/trimming/E745.CHR.val_1.fq.gz results/trimming/E745.CHR.unpaired_1.fq.gz results/trimming/E745.CHR.val_2.fq.gz results/trimming/E745.CHR.unpaired_2.fq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+ java -jar ../software/trimmomatic/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 data/raw/illumina/E745.CHR.paired_dat1.fq.gz data/raw/illumina/E745.CHR.paired_dat2.fq.gz results/trimming/E745.CHR.val_1.fq.gz results/trimming/E745.CHR.unpaired_1.fq.gz results/trimming/E745.CHR.val_2.fq.gz results/trimming/E745.CHR.unpaired_2.fq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36  
+```
+
+## Étape 3 : Assemblage de novo (Canu)
+
+**Objectif :** Reconstruire la séquence génomique complète (chromosome et éléments extrachromosomiques) à partir des lectures brutes, sans utiliser de génome de référence. Cette étape vise à transformer les lectures longues (Long Reads) en séquences continues appelées "contigs".  
+**Logiciel utilisé :** Canu v2.2.
+
+### 3.1 Assemblage des reads PacBio
+
+L'exécution a été configurée pour un environnement local avec une contrainte de mémoire (12 Go) sur une capacité totale de 16Go de RAM, il est important d'ajouté une contrainte pour le logiciel afin d'éviter que toutes les ressources soient destiné à l'environnement locale et conserver pour le fonctionnement de la machine.
+
+**Commande exécutée :**
+
+```
+# Lancement de l'assemblage Canu 
+canu \
+ -p efaecium \
+ -d results/assemblage_canu \
+ genomeSize=2.8m \
+ useGrid=false \
+ maxMemory=12 \
+ maxThreads=4 \
+ corOutCoverage=1000 \
+ corMhapSensitivity=high \
+ -pacbio data/raw/pacbio/*.fastq.gz
+```
 
 
