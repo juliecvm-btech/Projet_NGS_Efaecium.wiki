@@ -27,4 +27,19 @@ Les données d'illumina de base sont d'une excellente qualité. Afin que nos don
 **Dropped :** 0 (0.00%)  
   
 **Conclusion :** La qualité exceptionnelle des données brutes est confirmée ; aucune perte significative n'a été engendrée par le filtrage.
-100% des lectures ont survécu au nettoyage; le nettoyage n'a rien jeté.
+100% des lectures ont survécu au nettoyage; le nettoyage n'a rien jeté.  
+
+## 3. Analyse de l'assemblage du génome *de novo* avec Canu  
+
+L'exécution du pipeline Canu n'a pas permis de générer l'assemblage final (*contigs*). Comme le montre la sortie du terminal ci-dessous, le processus s'est interrompu automatiquement après l'étape de correction avec le message d'erreur : `Unitigging skipped; no corrected reads to assemble`.
+
+![
+<img width="1567" height="253" alt="image" src="https://github.com/user-attachments/assets/94811cd2-94fe-428f-b3c8-5d8fc5c7e1f4" />
+](résultat_assemblage_canu.png)
+
+Cet échec technique s'explique par la conjonction de deux facteurs limitants :
+1.  **Une couverture de séquençage initiale insuffisante (~22x)** : Après l'étape de correction des erreurs et de nettoyage (*trimming*), la quantité de séquences de haute qualité restantes est tombée sous le seuil critique nécessaire à l'algorithme pour construire des chevauchements fiables.
+2.  **Des contraintes matérielles (Mémoire RAM)** : L'environnement d'exécution local ne dispose pas des ressources suffisantes pour utiliser des paramètres de correction plus sensibles (et donc plus coûteux en mémoire) qui auraient potentiellement permis de compenser la faible couverture.
+
+**Conclusion :**
+L'assemblage *de novo* n'étant pas réalisable dans ces conditions, nous utiliserons pour la suite des analyses le fichier d'assemblage validé et fourni par l'encadrement : `E754.canu.contigs.fasta`.
