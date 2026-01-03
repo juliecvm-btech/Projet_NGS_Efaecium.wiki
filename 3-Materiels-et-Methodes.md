@@ -8,7 +8,7 @@ Les données brutes sont stockées dans le dossier `data/raw/`.
 
 ## Étape 1 : Contrôle Qualité des données brutes (Quality Control)
 
-**Objectif :** Vérifier la qualité des lectures de séquençage avant l'assemblage (scores Phred, contenu en adaptateurs).
+**Objectif :** Vérifier la qualité des lectures de séquençage avant l'assemblage (scores Phred, contenu en adaptateurs).  
 **Logiciel utilisé :** FastQC v0.12.1
 
 ### 1.1 Analyse des reads Illumina (Short Reads)
@@ -34,7 +34,8 @@ fastqc data/raw/pacbio/E754.CHR.fastq.gz -o results/fastqc/
 
 ## Étape 2 : Nettoyage des données (Trimming)
 
-**Objectif :** Éliminer les bases de mauvaise qualité et les éventuels adaptateurs de séquençage pour ne conserver que les données de haute fidélité. Cette étape est cruciale pour éviter les erreurs d'assemblage. **Logiciel utilisé :** Trimmomatic v0.39.
+**Objectif :** Éliminer les bases de mauvaise qualité et les éventuels adaptateurs de séquençage pour ne conserver que les données de haute fidélité. Cette étape est cruciale pour éviter les erreurs d'assemblage.   
+**Logiciel utilisé :** Trimmomatic v0.39.
 
 ### 2.1 Nettoyage des reads Illumina
 
