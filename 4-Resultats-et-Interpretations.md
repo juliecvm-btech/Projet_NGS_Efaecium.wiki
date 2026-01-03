@@ -13,3 +13,18 @@ Le rapport du fichier `E754.CHR` présente un profil caractéristique des techno
 **Conclusion :** La qualité des données est de très bonne qualité, le séquençage avec la technologie illumina s'est déroulé correctement. Effectivement, illumina est performant et fiable sur des shorts reads. Cependant, la qualité des données avec PacBio est plus faible, mais il s'agit de très longs reads, ce qui est plutôt normal. Le taux d'erreur en général avec PacBio est entre 10 et 15%.
 La cause des faibles scores PacBio est intrinsèque à la physique du séquençage en molécule unique, c'est-à-dire le bruit du signal.
 La combinaison des deux technologies est nécessaire car sans PacBio, le génome serait assemblé mais rempli de frameshifts, c'est pourquoi illumina est utilisé pour corriger la séquence finale.
+
+# Résultat du nettoyage avec trimmomatic 
+
+Les données d'illumina de base sont d'une excellente qualité. Afin que nos données soient correctes, nous avons nettoyé nos données tout de même avec Trimmomatic.
+
+**Résultats du Trimming :**  
+
+**Input Read Pairs :** 184330  
+
+**Both Surviving :** 184328 (100.00%)  
+
+**Dropped :** 0 (0.00%)  
+  
+**Conclusion :** La qualité exceptionnelle des données brutes est confirmée ; aucune perte significative n'a été engendrée par le filtrage.
+100% des lectures ont survécu au nettoyage; le nettoyage n'a rien jeté.
