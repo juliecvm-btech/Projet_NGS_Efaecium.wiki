@@ -28,3 +28,22 @@ fastqc data/raw/illumina/E745.CHR.paired_dat1.fq.gz data/raw/illumina/E745.CHR.p
 ```
 # Lancement de FastQc sur les données PacBio
 fastqc data/raw/pacbio/E754.CHR.fastq.gz -o results/fastqc/ 
+```
+
+---
+
+## Étape 2 : Nettoyage des données (Trimming)
+
+**Objectif :** Éliminer les bases de mauvaise qualité et les éventuels adaptateurs de séquençage pour ne conserver que les données de haute fidélité. Cette étape est cruciale pour éviter les erreurs d'assemblage. **Logiciel utilisé :** Trimmomatic v0.39.
+
+### 2.1 Nettoyage des reads Illumina
+
+L'analyse FastQC initiale n'ayant révélé aucune contamination significative par les adaptateurs (Adapter Content: Pass), l'étape de suppression des adaptateurs (ILLUMINACLIP) n'a pas été incluse. Seul un filtrage sur la qualité (Quality Trimming) a été appliqué.
+Les fichiers traités sont les paires de reads `dat1` et `dat2` (Illumina).
+
+**Commande exécutée :**
+```
+# Lancement de Trimmomatic en mode Paired-End (PE)
+ java -jar ../software/trimmomatic/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 data/raw/illumina/E745.CHR.paired_dat1.fq.gz data/raw/illumina/E745.CHR.paired_dat2.fq.gz results/trimming/E745.CHR.val_1.fq.gz results/trimming/E745.CHR.unpaired_1.fq.gz results/trimming/E745.CHR.val_2.fq.gz results/trimming/E745.CHR.unpaired_2.fq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+
+
