@@ -15,7 +15,7 @@ L'objectif est de réaliser l'assemblage *de novo* du génome de la souche clini
 * Identifier les plasmides et les gènes de résistance.
 
 ## Problématique :
-*Dans quelle mesure l'analyse bio-informatique du génome hybride d'Enterococcus faecium E745 permet-elle de valider l'architecture plasmidique complexe et le profil de multi-résistance décrit par Zhang et al. ?
+Dans quelle mesure l'analyse bio-informatique du génome hybride d'Enterococcus faecium E745 permet-elle de valider l'architecture plasmidique complexe et le profil de multi-résistance décrit par Zhang et al. ?
 
 ## Données utilisées
 Les données brutes proviennent d'un séquençage hybride :
