@@ -29,7 +29,7 @@ Les données d'illumina de base sont d'une excellente qualité. Afin que nos don
 **Conclusion :** La qualité exceptionnelle des données brutes est confirmée ; aucune perte significative n'a été engendrée par le filtrage.
 100% des lectures ont survécu au nettoyage; le nettoyage n'a rien jeté.  
 
-## 3. Analyse de l'assemblage du génome *de novo* avec Canu  
+## 4. Analyse de l'assemblage du génome *de novo* avec Canu  
 
 L'exécution du pipeline Canu n'a pas permis de générer l'assemblage final (*contigs*). Comme le montre la sortie du terminal ci-dessous, le processus s'est interrompu automatiquement après l'étape de correction avec le message d'erreur : `Unitigging skipped; no corrected reads to assemble`.
 
