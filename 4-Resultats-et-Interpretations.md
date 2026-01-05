@@ -33,11 +33,9 @@ Les données d'illumina de base sont d'une excellente qualité. Afin que nos don
 
 L'exécution du pipeline Canu n'a pas permis de générer l'assemblage final (*contigs*). Comme le montre la sortie du terminal ci-dessous, le processus s'est interrompu automatiquement après l'étape de correction avec le message d'erreur : `Unitigging skipped; no corrected reads to assemble`.
 
-![
-<img width="1187" height="253" alt="result_canu" src="https://github.com/user-attachments/assets/3a2cdabf-4799-4e9f-8b2a-c951be1a6dd4" />
-](résultat_assemblage_canu.png)
+![Echec assemblage Canu](https://github.com/user-attachments/assets/3a2cdabf-4799-4e9f-8b2a-c951be1a6dd4)
 
-Cet échec technique s'explique par la conjonction de deux facteurs limitants :
+Cet échec technique s'explique par deux facteurs limitants :
 1.  **Une couverture de séquençage initiale insuffisante (~22x)** : Après l'étape de correction des erreurs et de nettoyage (*trimming*), la quantité de séquences de haute qualité restantes est tombée sous le seuil critique nécessaire à l'algorithme pour construire des chevauchements fiables.
 2.  **Des contraintes matérielles (Mémoire RAM)** : L'environnement d'exécution local ne dispose pas des ressources suffisantes pour utiliser des paramètres de correction plus sensibles (et donc plus coûteux en mémoire) qui auraient potentiellement permis de compenser la faible couverture.
 
