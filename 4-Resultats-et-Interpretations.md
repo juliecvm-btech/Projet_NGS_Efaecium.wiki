@@ -34,15 +34,37 @@ Les données d'illumina de base sont d'une excellente qualité. Afin que nos don
 L'exécution du pipeline Canu n'a pas permis de générer l'assemblage final (*contigs*). Comme le montre la sortie du terminal ci-dessous, le processus s'est interrompu automatiquement après l'étape de correction avec le message d'erreur : `Unitigging skipped; no corrected reads to assemble`.
 
 ![Echec assemblage Canu](https://github.com/user-attachments/assets/3a2cdabf-4799-4e9f-8b2a-c951be1a6dd4)
+**Figure 1 :** Script du résultat de l'échec de l'assemblage avec Canu du génome d'E745 
 
 Cet échec technique s'explique par deux facteurs limitants :
 1.  **Une couverture de séquençage initiale insuffisante (~22x)** : Après l'étape de correction des erreurs et de nettoyage (*trimming*), la quantité de séquences de haute qualité restantes est tombée sous le seuil critique nécessaire à l'algorithme pour construire des chevauchements fiables.
-2.  **Des contraintes matérielles (Mémoire RAM)** : L'environnement d'exécution local ne dispose pas des ressources suffisantes pour utiliser des paramètres de correction plus sensibles (et donc plus coûteux en mémoire) qui auraient potentiellement permis de compenser la faible couverture.
+2.  **Des contraintes matérielles (Mémoire RAM)** : L'environnement d'exécution local ne dispose pas des ressources suffisantes pour utiliser des paramètres de correction plus sensibles (et donc plus coûteux en mémoire) qui auraient pu compenser la faible couverture.
 
 **Conclusion :**
 L'assemblage *de novo* n'étant pas réalisable dans ces conditions, nous utiliserons pour la suite des analyses le fichier d'assemblage validé et fourni par l'encadrement : `E754.fasta`.
 
-## 5. Discussion et Interprétation
+## Étape 5 : Évaluation de l'assemblage (QUAST)
+
+**Objectif :** Valider la qualité métrique de l'assemblage fourni (`E754.canu.contigs.fasta`) avant de procéder aux analyses fonctionnelles.
+**Outil :** QUAST (Quality Assessment Tool for Genome Assemblies).
+
+### 4.1 Résultats des métriques d'assemblage
+
+L'analyse QUAST révèle un assemblage de très haute continuité, caractérisé par un nombre réduit de fragments (contigs) et un N50 couvrant la quasi-totalité du génome principal.
+
+| Métrique | Valeur | Interprétation |
+| :--- | :--- | :--- |
+| **Nombre de contigs** | 7 | Indique un génome quasi-complet, composé probablement d'un chromosome et de 6 éléments extrachromosomiques (plasmides). |
+| **Taille totale** | 3 168 410 pb (~3.17 Mb) | Correspond à la taille attendue pour *Enterococcus faecium*. |
+| **Plus grand contig** | 2 765 010 pb | Correspond à la séquence complète du chromosome. |
+| **N50** | 2 765 010 pb | Indique une continuité parfaite du chromosome (assemblé en un seul tenant). |
+| **GC (%)** | 37.7 % | Contenu en GC typique de l'espèce *E. faecium*. |
+
+![Graph_quast_E745](https://github.com/user-attachments/assets/4e9e0eb0-3f55-4253-bd3c-b45fc503037a)
+
+**Figure 2 :** Graphique cumulatif représentant le nombre de contigs en fonction de leurs longueurs nécessaire pour reconstruire le génome de E745.
+
+## 6. Discussion et Interprétation
 
 > **Problématique :** *Dans quelle mesure l'analyse bio-informatique du génome hybride d'Enterococcus faecium E745 permet-elle de valider l'architecture plasmidique complexe et le profil de multi-résistance décrit par Zhang et al. ?*
 
