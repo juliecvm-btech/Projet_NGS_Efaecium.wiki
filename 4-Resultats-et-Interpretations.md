@@ -34,7 +34,7 @@ Les données d'illumina de base sont d'une excellente qualité. Afin que nos don
 L'exécution du pipeline Canu n'a pas permis de générer l'assemblage final (*contigs*). Comme le montre la sortie du terminal ci-dessous, le processus s'est interrompu automatiquement après l'étape de correction avec le message d'erreur : `Unitigging skipped; no corrected reads to assemble`.
 
 ![
-<img width="1567" height="253" alt="image" src="https://github.com/user-attachments/assets/94811cd2-94fe-428f-b3c8-5d8fc5c7e1f4" />
+<img width="1187" height="253" alt="result_canu" src="https://github.com/user-attachments/assets/3a2cdabf-4799-4e9f-8b2a-c951be1a6dd4" />
 ](résultat_assemblage_canu.png)
 
 Cet échec technique s'explique par la conjonction de deux facteurs limitants :
