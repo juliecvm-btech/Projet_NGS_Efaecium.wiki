@@ -51,10 +51,7 @@ L'assemblage *de novo* n'étant pas réalisable dans ces conditions, nous utilis
 
 ## Étape 5 : Évaluation de l'assemblage (QUAST)
 
-**Objectif :** Valider la qualité métrique de l'assemblage fourni (`E754.canu.contigs.fasta`) avant de procéder aux analyses fonctionnelles.
-**Outil :** QUAST (Quality Assessment Tool for Genome Assemblies).
-
-### 4.1 Résultats des métriques d'assemblage
+### 5.1 Résultats des métriques d'assemblage
 
 L'analyse QUAST révèle un assemblage de très haute continuité, caractérisé par un nombre réduit de fragments (contigs) et un N50 couvrant la quasi-totalité du génome principal.
 
