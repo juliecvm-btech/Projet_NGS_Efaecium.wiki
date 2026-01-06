@@ -14,11 +14,11 @@ Les données brutes sont stockées dans le dossier `data/raw/`.
 **Output :**  rapport html [E745.CHR.paired_dat1_fastqc.html](https://github.com/user-attachments/files/24453935/E745.CHR.paired_dat1_fastqc.html), [E745.CHR.paired_dat2_fastqc.html](https://github.com/user-attachments/files/24453938/E745.CHR.paired_dat2_fastqc.html), [E754.CHR_fastqc.html](https://github.com/user-attachments/files/24453943/E754.CHR_fastqc.html)
 
 
-### 1.1 Analyse des reads Illumina (Short Reads)
+### 1.1 Analyse des reads Illumina et Pacbio
 Les fichiers analysés sont :
 * `E745.CHR.paired_dat1.fq.gz` (Forward)
 * `E745.CHR.paired_dat2.fq.gz` (Reverse)
-
+* `E754.CHR.fastq.gz` (PacBio)
 **Commande exécutée :**
 ```
 # Création du dossier de résultats
