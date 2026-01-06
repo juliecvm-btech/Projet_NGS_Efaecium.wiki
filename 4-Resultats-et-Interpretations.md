@@ -1,6 +1,12 @@
-# Résultats du Contrôle Qualité (FastQC)
+# Résultats du Contrôle Qualité (FastQC)  
+
+Voici les rapports HTML obtenus à la suite de l'analyse avec FastQC :  
+[E745.CHR.paired_dat1_fastqc.html](https://github.com/user-attachments/files/24450970/E745.CHR.paired_dat1_fastqc.html)  
+[E745.CHR.paired_dat2_fastqc.html](https://github.com/user-attachments/files/24450973/E745.CHR.paired_dat2_fastqc.html)  
+[E754.CHR_fastqc.html](https://github.com/user-attachments/files/24450977/E754.CHR_fastqc.html)  
 
 ## 1. Analyse des données Illumina (Short Reads)
+
 Les rapports FastQC des fichiers `E745.CHR.paired_dat1` et `dat2` montrent une excellente qualité globale.
 * **Qualité des bases (Phred Score) :** Les scores restent supérieurs à Q30 (1 erreur pour 1000 bases) sur l'ensemble des 150 nucléotides. Aucune chute significative n'est observée en fin de lecture.
 * **Contenu en adaptateurs :** Aucun adaptateur résiduel n'a été détecté automatiquement par FastQC.
