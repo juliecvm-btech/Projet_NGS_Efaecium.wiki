@@ -74,11 +74,10 @@ canu \
 ```  
 ## Étape 4 : Évaluation de l'assemblage
 
-**Objectif :** Caractériser les métriques de l'assemblage fourni (taille totale, nombre de contigs, N50) afin de valider sa qualité et sa continuité avant de l'utiliser comme référence pour l'annotation et l'alignement des reads.
-**Logiciel utilisé :** QUAST v5.3.0 
-Input : fichier fasta (E754.fasta)
-Output : rapport htlm 
-[report.html](https://github.com/user-attachments/files/24450830/report.html)
+**Objectif :** Caractériser les métriques de l'assemblage fourni (taille totale, nombre de contigs, N50) afin de valider sa qualité et sa continuité avant de l'utiliser comme référence pour l'annotation et l'alignement des reads.  
+**Logiciel utilisé :** QUAST v5.3.0  
+**Input :** fichier fasta (E754.fasta)  
+**Output :** rapport htlm [report.html](https://github.com/user-attachments/files/24450830/report.html)
 
 ### 4.1 Analyse des métriques d'assemblage
 
