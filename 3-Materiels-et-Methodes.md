@@ -9,7 +9,10 @@ Les données brutes sont stockées dans le dossier `data/raw/`.
 ## Étape 1 : Contrôle Qualité des données brutes (Quality Control)
 
 **Objectif :** Vérifier la qualité des lectures de séquençage avant l'assemblage (scores Phred, contenu en adaptateurs).  
-**Logiciel utilisé :** FastQC v0.12.1
+**Logiciel utilisé :** FastQC v0.12.1  
+**Input :** fichier fastq  
+**Output :**  rapport html [E745.CHR.paired_dat1_fastqc.html](https://github.com/user-attachments/files/24453935/E745.CHR.paired_dat1_fastqc.html), [E745.CHR.paired_dat2_fastqc.html](https://github.com/user-attachments/files/24453938/E745.CHR.paired_dat2_fastqc.html), [E754.CHR_fastqc.html](https://github.com/user-attachments/files/24453943/E754.CHR_fastqc.html)
+
 
 ### 1.1 Analyse des reads Illumina (Short Reads)
 Les fichiers analysés sont :
@@ -35,7 +38,9 @@ fastqc data/raw/pacbio/E754.CHR.fastq.gz -o results/fastqc/
 ## Étape 2 : Nettoyage des données (Trimming)
 
 **Objectif :** Éliminer les bases de mauvaise qualité et les éventuels adaptateurs de séquençage pour ne conserver que les données de haute fidélité. Cette étape est cruciale pour éviter les erreurs d'assemblage.   
-**Logiciel utilisé :** Trimmomatic v0.39.
+**Logiciel utilisé :** Trimmomatic v0.39.  
+**Input :** fichier fastq  
+**Output :** fichier fastq
 
 ### 2.1 Nettoyage des reads Illumina
 
@@ -51,7 +56,9 @@ Les fichiers traités sont les paires de reads `dat1` et `dat2` (Illumina).
 ## Étape 3 : Assemblage de novo (Canu)
 
 **Objectif :** Reconstruire la séquence génomique complète (chromosome et éléments extrachromosomiques) à partir des lectures brutes, sans utiliser de génome de référence. Cette étape vise à transformer les lectures longues (Long Reads) en séquences continues appelées "contigs".  
-**Logiciel utilisé :** Canu v2.2.
+**Logiciel utilisé :** Canu v2.2.  
+**Input :** fichier fastq    
+**Output :** fichier fasta
 
 ### 3.1 Assemblage des reads PacBio
 
@@ -89,5 +96,4 @@ Suite aux limitations matérielles rencontrées lors de l'assemblage local, l'é
 # Lancement de l'analyse QUAST sur l'assemblage fourni
 # Les résultats sont stockés dans le dossier 'results/quast_evaluation'
 quast data/references/E754.fasta -o results/quast_evaluation
-
-
+```
