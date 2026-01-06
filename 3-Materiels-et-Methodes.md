@@ -71,6 +71,24 @@ canu \
  corOutCoverage=1000 \
  corMhapSensitivity=high \
  -pacbio data/raw/pacbio/*.fastq.gz
-```
+```  
+## Étape 4 : Évaluation de l'assemblage
+
+**Objectif :** Caractériser les métriques de l'assemblage fourni (taille totale, nombre de contigs, N50) afin de valider sa qualité et sa continuité avant de l'utiliser comme référence pour l'annotation et l'alignement des reads.
+**Logiciel utilisé :** QUAST v5.3.0 
+Input : fichier fasta (E754.fasta)
+Output : rapport htlm 
+[report.html](https://github.com/user-attachments/files/24450830/report.html)
+
+### 4.1 Analyse des métriques d'assemblage
+
+Suite aux limitations matérielles rencontrées lors de l'assemblage local, l'évaluation a été réalisée sur le fichier d'assemblage validé fourni par l'encadrement (`E754.canu.contigs.fasta`). L'outil QUAST a été utilisé pour générer un rapport de qualité sans référence externe, permettant d'identifier la structure du génome (chromosome unique et plasmides potentiels).
+
+**Commande exécutée :**
+
+```bash
+# Lancement de l'analyse QUAST sur l'assemblage fourni
+# Les résultats sont stockés dans le dossier 'results/quast_evaluation'
+quast data/references/E754.fasta -o results/quast_evaluation
 
 
