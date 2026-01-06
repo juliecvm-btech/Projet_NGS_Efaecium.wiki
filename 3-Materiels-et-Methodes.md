@@ -18,7 +18,8 @@ Les données brutes sont stockées dans le dossier `data/raw/`.
 Les fichiers analysés sont :
 * `E745.CHR.paired_dat1.fq.gz` (Forward)
 * `E745.CHR.paired_dat2.fq.gz` (Reverse)
-* `E754.CHR.fastq.gz` (PacBio)
+* `E754.CHR.fastq.gz` (PacBio)  
+
 **Commande exécutée :**
 ```
 # Création du dossier de résultats
