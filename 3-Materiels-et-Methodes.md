@@ -11,14 +11,10 @@ Les données brutes sont stockées dans le dossier `data/raw/`.
 **Objectif :** Vérifier la qualité des lectures de séquençage avant l'assemblage (scores Phred, contenu en adaptateurs).  
 **Logiciel utilisé :** FastQC v0.12.1  
 **Input :** fichier fastq  
-**Output :**  rapport html [E745.CHR.paired_dat1_fastqc.html](https://github.com/user-attachments/files/24453935/E745.CHR.paired_dat1_fastqc.html), [E745.CHR.paired_dat2_fastqc.html](https://github.com/user-attachments/files/24453938/E745.CHR.paired_dat2_fastqc.html), [E754.CHR_fastqc.html](https://github.com/user-attachments/files/24453943/E754.CHR_fastqc.html)
 
+**Output :**  rapport html (exemple : [E745.CHR.paired_dat1_fastqc.html](https://github.com/user-attachments/files/24573033/E745.CHR.paired_dat1_fastqc.html) )
 
-### 1.1 Analyse des reads Illumina et Pacbio
-Les fichiers analysés sont :
-* `E745.CHR.paired_dat1.fq.gz` (Forward)
-* `E745.CHR.paired_dat2.fq.gz` (Reverse)
-* `E754.CHR.fastq.gz` (PacBio)  
+### 1.1 Analyse de tous les reads du dossier raw
 
 **Commande exécutée :**
 ```
@@ -26,13 +22,17 @@ Les fichiers analysés sont :
 mkdir -p results/fastqc 
 ```
 ```
-# Lancement de FastQC sur les données Illumina
+# Exemple de lancement de FastQC sur les données Illumina
 fastqc data/raw/illumina/E745.CHR.paired_dat1.fq.gz data/raw/illumina/E745.CHR.paired_dat2.fq.gz -o results/fastqc/
 ```
 ```
-# Lancement de FastQc sur les données PacBio
-fastqc data/raw/pacbio/E754.CHR.fastq.gz -o results/fastqc/ 
-```
+# Lancement de Multiqc sur les rapports html
+multiqc . 
+```  
+
+### 1.2 Analyse des reads Pacbio
+
+
 
 ---
 
