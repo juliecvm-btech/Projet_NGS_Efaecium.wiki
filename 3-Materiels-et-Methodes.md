@@ -30,11 +30,6 @@ fastqc data/raw/illumina/E745.CHR.paired_dat1.fq.gz data/raw/illumina/E745.CHR.p
 multiqc . 
 ```  
 
-### 1.2 Analyse des reads Pacbio
-
-
-
----
 
 ## Étape 2 : Nettoyage des données (Trimming)
 
