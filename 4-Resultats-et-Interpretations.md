@@ -3,7 +3,7 @@
 Voici les rapports HTML obtenus à la suite de l'analyse avec FastQC puis multiqc :  
 Illumina : [multiqc_report.html](https://github.com/user-attachments/files/24599342/multiqc_report.html)  
 PacBio : [multiqc_report.html](https://github.com/user-attachments/files/24599347/multiqc_report.html)   
-Nanopore : [multiqc_report.html](https://github.com/user-attachments/files/24599333/multiqc_report.html)  
+Nanopore : [multiqc_report.html](https://github.com/user-attachments/files/24602093/multiqc_report.html)  
 Transcriptome : [multiqc_report.html](https://github.com/user-attachments/files/24599365/multiqc_report.html)  
 Transcriptome après nettoyage : [multiqc_report.html](https://github.com/user-attachments/files/24599388/multiqc_report.html)
 
