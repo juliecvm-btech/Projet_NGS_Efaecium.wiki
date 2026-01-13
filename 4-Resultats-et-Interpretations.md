@@ -1,4 +1,4 @@
-# Résultats du Contrôle Qualité (FastQC)  
+# Résultats du Contrôle Qualité  
 
 Voici les rapports HTML obtenus à la suite de l'analyse avec FastQC :  
 [E745.CHR.paired_dat1_fastqc.html](https://github.com/user-attachments/files/24450970/E745.CHR.paired_dat1_fastqc.html)  
