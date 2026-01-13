@@ -12,6 +12,37 @@ Transcriptome après nettoyage : [multiqc_report.html](https://github.com/user-a
 Les rapports FastQC des fichiers `E745.CHR.paired_dat1` et `dat2` montrent une excellente qualité globale.
 * **Qualité des bases (Phred Score) :** Les scores restent supérieurs à Q30 (1 erreur pour 1000 bases) sur l'ensemble des 150 nucléotides. Aucune chute significative n'est observée en fin de lecture.
 * **Contenu en adaptateurs :** Aucun adaptateur résiduel n'a été détecté automatiquement par FastQC.
+## A. Analyse de la Qualité des Données Brutes Illumina (MultiQC)
+
+Cette section présente l'analyse agrégée des rapports FastQC générés sur les fichiers de lectures appariées (*paired-end*) : `E745-CHR-paired_dat1` (R1) et `E745-CHR-paired_dat2` (R2).
+
+### a.1. Description des Résultats (Constats)
+L'analyse MultiQC met en évidence les métriques suivantes concernant les librairies séquencées :
+
+* **Statistiques Générales :**
+    * Le volume de données représente environ **0,2 M de lectures** (Reads) par fichier.
+    * La longueur des lectures est constante à **151 pb** (*Sequence Length Distribution* uniforme), confirmant l'absence de dégradation physique des fragments.
+    * Le taux de duplication moyen est faible, s'établissant à **12,0%**, ce qui indique une bonne complexité de la librairie.
+    * Le contenu en GC (*GC Content*) est de **38%** pour les deux paires de lectures.
+
+* **Qualité des Bases (*Sequence Quality Histograms*) :**
+    * Les scores de qualité Phred restent dans la zone verte (**> Q28**) sur l'intégralité de la longueur de lecture (1-151 pb).
+    * Le score moyen par séquence (*Per Sequence Quality Scores*) présente un pic unique et très marqué à **Q36-Q37**, démontrant une fiabilité de séquençage exceptionnelle (>99,9% de précision). Aucune chute de qualité significative n'est observée en fin de lecture (3' end), fait notable pour des données brutes.
+
+* **Contenu Moléculaire et Contaminants :**
+    * **Per Base Sequence Content :** Les proportions des quatre bases (A, T, C, G) sont stables, à l'exception des 10 premières paires de bases (bruit typique d'amorçage de la transposase), un artefact technique négligeable.
+    * **Adapter Content :** Les courbes restent plates à **0%** sur l'ensemble de la lecture. Aucun adaptateur résiduel (Nextera ou TruSeq) n'est détecté.
+    * **Per Base N Content :** Le taux de nucléotides non identifiés (N) est nul sur toute la longueur des séquences.
+
+### a.2. Interprétation Biologique et Technique
+L'analyse de ces indicateurs permet de tirer plusieurs conclusions critiques pour la suite du pipeline :
+
+1.  **Intégrité de la Séquence :** La qualité exceptionnelle des scores Phred (maintenue >Q30 jusqu'au cycle 151) indique que le séquençage s'est déroulé sans encombre technique (réactifs fonctionnels, pas de surcharge). Ces données sont qualifiées de *"Gold Standard"* pour l'étape ultérieure de correction d'erreurs (*Polishing*) des Long Reads.
+2.  **Conformité Biologique :** Le taux de GC moyen de **38%** est parfaitement cohérent avec le taux attendu pour l'espèce *Enterococcus faecium* (généralement ~37-39%). La distribution gaussienne unique du GC confirme l'**absence de contamination** majeure par un organisme exogène.
+3.  **Absence de Biais de PCR :** Le faible taux de duplication (12%) suggère que l'étape d'amplification PCR lors de la préparation de la librairie a été maîtrisée, minimisant les biais de couverture pour l'assemblage.
+4.  **Stratégie de Nettoyage (Trimming) :** L'absence d'adaptateurs et la haute qualité des bases indiquent que l'étape de nettoyage avec *Trimmomatic* aura un impact minime. Elle sera maintenue par principe de précaution, mais nous anticipons un taux de survie des reads proche de **100%**.
+
+> **Conclusion :** Les données brutes Illumina sont d'une qualité optimale. Elles constituent un jeu de données fiable pour assurer la correction des erreurs des données PacBio et la validation précise des gènes de résistance.
 
 ## 1.2 Analyse du rapport multiqc PacBio (Long Reads)
 Le rapport du fichier `E754.CHR` présente un profil caractéristique des technologies "Long Read". PacBio est utilisé pour des longs reads. Cette technologie produit plus d'erreurs de séquençage, mais nous ne cherchons pas la précision exacte. Le but est de séquencer le génome en entier pour assembler les régions répétées :
