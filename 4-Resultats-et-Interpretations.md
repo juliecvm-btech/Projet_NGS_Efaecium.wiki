@@ -12,6 +12,7 @@ Transcriptome après nettoyage : [multiqc_report.html](https://github.com/user-a
 Les rapports FastQC des fichiers `E745.CHR.paired_dat1` et `dat2` montrent une excellente qualité globale.
 * **Qualité des bases (Phred Score) :** Les scores restent supérieurs à Q30 (1 erreur pour 1000 bases) sur l'ensemble des 150 nucléotides. Aucune chute significative n'est observée en fin de lecture.
 * **Contenu en adaptateurs :** Aucun adaptateur résiduel n'a été détecté automatiquement par FastQC.
+
 ## A. Analyse de la Qualité des Données Brutes Illumina (MultiQC)
 
 Cette section présente l'analyse agrégée des rapports FastQC générés sur les fichiers de lectures appariées (*paired-end*) : `E745-CHR-paired_dat1` (R1) et `E745-CHR-paired_dat2` (R2).
@@ -49,10 +50,47 @@ Le rapport du fichier `E754.CHR` présente un profil caractéristique des techno
 * **Qualité des bases :** Les scores sont faibles (moyenne ~Q12), ce qui est attendu pour cette technologie. Les nombreuses "erreurs" signalées par FastQC sont dues au bruit de fond aléatoire du séquençage PacBio.
 * **Distribution des longueurs :** Les lectures atteignent plus de 20 kbp, ce qui permettra de franchir les zônes répétées et d'assurer la continuité de l'assemblage (contiguité).
 
-**Conclusion :** La qualité des données est de très bonne qualité, le séquençage avec la technologie illumina s'est déroulé correctement. Effectivement, illumina est performant et fiable sur des shorts reads. Cependant, la qualité des données avec PacBio est plus faible, mais il s'agit de très longs reads, ce qui est plutôt normal. Le taux d'erreur en général avec PacBio est entre 10 et 15%.
+La qualité des données est de très bonne qualité, le séquençage avec la technologie illumina s'est déroulé correctement. Effectivement, illumina est performant et fiable sur des shorts reads. Cependant, la qualité des données avec PacBio est plus faible, mais il s'agit de très longs reads, ce qui est plutôt normal. Le taux d'erreur en général avec PacBio est entre 10 et 15%.
 La cause des faibles scores PacBio est intrinsèque à la physique du séquençage en molécule unique, c'est-à-dire le bruit du signal.
 La combinaison des deux technologies est nécessaire car sans PacBio, le génome serait assemblé mais rempli de frameshifts, c'est pourquoi illumina est utilisé pour corriger la séquence finale.
 
+## B. Analyse de la Qualité des Données Brutes PacBio (MultiQC)
+
+Cette section présente les résultats du contrôle qualité effectué sur les données de séquençage *Long Read* (Single Molecule Real-Time - SMRT) issues du fichier `E754.CHR.fastq.gz`.
+
+### b.1. Description des Résultats (Constats)
+Contrairement aux données Illumina, le rapport MultiQC présente ici de nombreux indicateurs en alerte (rouge/orange), ce qui nécessite une lecture contextuelle des métriques suivantes :
+
+* **Statistiques Générales :**
+    * **Volume de lectures :** Le nombre de *reads* est beaucoup plus faible que pour Illumina, ce qui est attendu pour cette technologie à haut coût par base.
+    * **Longueur des séquences (*Sequence Length Distribution*) :** Le graphique montre une distribution très étalée, allant de quelques centaines de bases à **plus de 20-30 kbp**. Contrairement au pic unique d'Illumina, nous observons ici une large plage de longueurs, typique de la distribution de taille des fragments d'ADN génomique natifs.
+    * **Contenu GC :** Le taux de GC moyen reste cohérent autour de **38%**, aligné avec la biologie d'*Enterococcus faecium*.
+
+* **Qualité des Bases (*Per Sequence Quality Scores*) :**
+    * **L'indicateur est en "Échec" (Fail) :** La courbe de distribution des scores de qualité moyenne par séquence est centrée autour de **Q10 - Q12**.
+    * Cela correspond à un taux d'erreur théorique compris entre **5% et 10%**, bien loin du standard Q30 (0.1%) observé précédemment.
+    * Les boîtes à moustaches (*Per Base Sequence Quality*) montrent une qualité uniformément moyenne sur toute la longueur du read, sans la chute drastique en fin de séquence souvent observée en *short reads*.
+
+* **Contenu en N et Adaptateurs :**
+    * Le taux de bases non identifiées ("N") est nul.
+    * Aucun adaptateur Illumina n'est détecté.
+
+### b.2. Interprétation Critique et Justification Technique
+L'interprétation de ces résultats demande de dépasser les seuils standards de FastQC (conçus à l'origine pour Illumina) pour comprendre la physique du séquençage PacBio.
+
+1.  **Justification des "Mauvais" Scores de Qualité :**
+    * **Origine Physique :** Le score **Q12** n'indique pas une mauvaise manipulation au laboratoire, mais est **intrinsèque à la technologie SMRT**. La détection de la fluorescence en temps réel sur une molécule unique (sans amplification préalable) génère un bruit de fond important, résultant en un taux d'erreur d'environ 10-15%.
+    * **Nature de l'Erreur (Stochastique) :** Contrairement à Illumina où les erreurs sont souvent systématiques, les erreurs PacBio sont **aléatoires** (stochastiques) et principalement de type *Indels* (Insertions/Délétions).
+    * **Conséquence :** Comme les erreurs ne se produisent pas au même endroit sur chaque lecture, une couverture suffisante permettra de les corriger par consensus lors de l'alignement.
+
+2.  **L'Atout Majeur : La Longueur de Lecture :**
+    * La présence de lectures dépassant **20 kb** est le résultat critique.
+    * **Impact sur le projet :** Ces lectures sont plus longues que les éléments répétitifs du génome (comme les transposons *Tn1546* ou les opérons ARNr). Ce sont elles qui permettront le **scaffolding** (l'enjambement des répétitions) pour circulariser les plasmides et fermer le chromosome, une tâche impossible avec les données Illumina seules.
+
+3.  **Nécessité d'une Stratégie Hybride :**
+    * Ces résultats confirment que les données PacBio ne peuvent pas être utilisées seules pour déterminer la séquence précise des gènes (risque de *frameshifts* dus aux Indels). Ils justifient l'approche **Hybride** : utiliser PacBio pour la structure globale ("charpente") et Illumina pour la précision des bases ("finition").
+
+> **Conclusion :** Bien que classés comme "médiocres" par les algorithmes standards, ces résultats sont **conformes aux attentes** pour du séquençage PacBio. La longueur exceptionnelle des lectures valide leur utilité pour résoudre l'architecture complexe du génome d'*E. faecium*, sous réserve d'une étape ultérieure de correction d'erreurs.
 ## 1.3 Analyse du rapport multiqc Nanopore  
 
 ## 1.4 Analyse du rapport multiqc du transcriptome  
