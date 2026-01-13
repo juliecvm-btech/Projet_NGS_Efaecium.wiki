@@ -1,6 +1,6 @@
 # 1. Résultats du Contrôle Qualité  
 
-Voici les rapports HTML obtenus à la suite de l'analyse avec FastQC :  
+Voici les rapports HTML obtenus à la suite de l'analyse avec FastQC puis multiqc :  
 Illumina : [multiqc_report.html](https://github.com/user-attachments/files/24599342/multiqc_report.html)  
 PacBio : [multiqc_report.html](https://github.com/user-attachments/files/24599347/multiqc_report.html)   
 Nanopore : [multiqc_report.html](https://github.com/user-attachments/files/24599333/multiqc_report.html)  
