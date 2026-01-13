@@ -1,17 +1,19 @@
-# Résultats du Contrôle Qualité  
+# 1. Résultats du Contrôle Qualité  
 
 Voici les rapports HTML obtenus à la suite de l'analyse avec FastQC :  
-[E745.CHR.paired_dat1_fastqc.html](https://github.com/user-attachments/files/24450970/E745.CHR.paired_dat1_fastqc.html)  
-[E745.CHR.paired_dat2_fastqc.html](https://github.com/user-attachments/files/24450973/E745.CHR.paired_dat2_fastqc.html)  
-[E754.CHR_fastqc.html](https://github.com/user-attachments/files/24450977/E754.CHR_fastqc.html)  
+Illumina : [multiqc_report.html](https://github.com/user-attachments/files/24599342/multiqc_report.html)  
+PacBio : [multiqc_report.html](https://github.com/user-attachments/files/24599347/multiqc_report.html)   
+Nanopore : [multiqc_report.html](https://github.com/user-attachments/files/24599333/multiqc_report.html)  
+Transcriptome : [multiqc_report.html](https://github.com/user-attachments/files/24599365/multiqc_report.html)  
+Transcriptome après nettoyage : [multiqc_report.html](https://github.com/user-attachments/files/24599388/multiqc_report.html)
 
-## 1. Analyse des données Illumina (Short Reads)
+## 1.1 Analyse du rapport multiqc Illumina (Short Reads)
 
 Les rapports FastQC des fichiers `E745.CHR.paired_dat1` et `dat2` montrent une excellente qualité globale.
 * **Qualité des bases (Phred Score) :** Les scores restent supérieurs à Q30 (1 erreur pour 1000 bases) sur l'ensemble des 150 nucléotides. Aucune chute significative n'est observée en fin de lecture.
 * **Contenu en adaptateurs :** Aucun adaptateur résiduel n'a été détecté automatiquement par FastQC.
 
-## 2. Analyse des données PacBio (Long Reads)
+## 1.2 Analyse du rapport multiqc PacBio (Long Reads)
 Le rapport du fichier `E754.CHR` présente un profil caractéristique des technologies "Long Read". PacBio est utilisé pour des longs reads. Cette technologie produit plus d'erreurs de séquençage, mais nous ne cherchons pas la précision exacte. Le but est de séquencer le génome en entier pour assembler les régions répétées :
 * **Qualité des bases :** Les scores sont faibles (moyenne ~Q12), ce qui est attendu pour cette technologie. Les nombreuses "erreurs" signalées par FastQC sont dues au bruit de fond aléatoire du séquençage PacBio.
 * **Distribution des longueurs :** Les lectures atteignent plus de 20 kbp, ce qui permettra de franchir les zônes répétées et d'assurer la continuité de l'assemblage (contiguité).
@@ -20,22 +22,22 @@ Le rapport du fichier `E754.CHR` présente un profil caractéristique des techno
 La cause des faibles scores PacBio est intrinsèque à la physique du séquençage en molécule unique, c'est-à-dire le bruit du signal.
 La combinaison des deux technologies est nécessaire car sans PacBio, le génome serait assemblé mais rempli de frameshifts, c'est pourquoi illumina est utilisé pour corriger la séquence finale.
 
-## 3. Résultat du nettoyage avec trimmomatic 
+## 1.3 Analyse du rapport multiqc Nanopore  
 
-Les données d'illumina de base sont d'une excellente qualité. Afin que nos données soient correctes, nous avons nettoyé nos données tout de même avec Trimmomatic.
+## 1.4 Analyse du rapport multiqc du transcriptome  
+
+
+# 2. Résultat du nettoyage avec trimmomatic 
+
+Les reads du transcriptome ont été nettoyé en utilisant l'adaptateur Truseq3 PE qui a donné les meilleurs résultats.
 
 **Résultats du Trimming :**  
 
-**Input Read Pairs :** 184330  
+A détaillé  
 
-**Both Surviving :** 184328 (100.00%)  
 
-**Dropped :** 0 (0.00%)  
-  
-**Conclusion :** La qualité exceptionnelle des données brutes est confirmée ; aucune perte significative n'a été engendrée par le filtrage.
-100% des lectures ont survécu au nettoyage; le nettoyage n'a rien jeté.  
 
-## 4. Analyse de l'assemblage du génome *de novo* avec Canu  
+# 3. Analyse de l'assemblage du génome *de novo* avec Canu  
 
 L'exécution du pipeline Canu n'a pas permis de générer l'assemblage final (*contigs*). Comme le montre la sortie du terminal ci-dessous, le processus s'est interrompu automatiquement après l'étape de correction avec le message d'erreur : `Unitigging skipped; no corrected reads to assemble`.
 
@@ -49,7 +51,7 @@ Cet échec technique s'explique par deux facteurs limitants :
 **Conclusion :**
 L'assemblage *de novo* n'étant pas réalisable dans ces conditions, nous utiliserons pour la suite des analyses le fichier d'assemblage validé et fourni par l'encadrement : `E754.fasta`.
 
-## Étape 5 : Évaluation de l'assemblage (QUAST)
+# 5. Évaluation de l'assemblage (QUAST)
 
 ### 5.1 Résultats des métriques d'assemblage
 
@@ -65,7 +67,7 @@ L'analyse QUAST révèle un assemblage de très haute continuité, caractérisé
 
 ![Graph_quast_E745](https://github.com/user-attachments/assets/4e9e0eb0-3f55-4253-bd3c-b45fc503037a)
 
-**Figure 2 :** Graphique cumulatif représentant le nombre de contigs en fonction de leurs longueurs nécessaire pour reconstruire le génome de E745.
+**Figure 2 :** Graphique cumulatif représentant le nombre de contigs en fonction de leur longueur nécessaire pour reconstruire le génome d’E745.
 
 ## 6. Discussion et Interprétation
 
