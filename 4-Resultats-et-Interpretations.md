@@ -29,7 +29,7 @@ La combinaison des deux technologies est nécessaire car sans PacBio, le génome
 
 # 2. Résultat du nettoyage avec trimmomatic 
 
-Les reads du transcriptome ont été nettoyé en utilisant l'adaptateur Truseq3 PE qui a donné les meilleurs résultats.
+Les reads du transcriptome ont été nettoyé en utilisant l'adaptateur TruSeq3-PE.fa qui a donné les meilleurs résultats.
 
 **Résultats du Trimming :**  
 
