@@ -15,8 +15,6 @@ Les rapports FastQC des fichiers `E745.CHR.paired_dat1` et `dat2` montrent une e
 
 ## A. Analyse de la Qualité des Données Brutes Illumina (MultiQC)
 
-Cette section présente l'analyse agrégée des rapports FastQC générés sur les fichiers de lectures appariées (*paired-end*) : `E745-CHR-paired_dat1` (R1) et `E745-CHR-paired_dat2` (R2).
-
 ### a.1. Description des Résultats (Constats)
 L'analyse MultiQC met en évidence les métriques suivantes concernant les librairies séquencées :
 
