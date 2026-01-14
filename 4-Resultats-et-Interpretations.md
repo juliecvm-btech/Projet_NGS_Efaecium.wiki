@@ -130,7 +130,64 @@ L'analyse Nanopore révèle des opportunités et des défis distincts de PacBio 
 *"En conclusion de cette analyse qualité, nous disposons d'un triptyque de données complémentaires : la **précision** d'Illumina, la **régularité** de PacBio, et la **continuité** extrême de Nanopore. Cette combinaison est idéale pour reconstruire le génome complexe et multirésistant d'E. faecium."*
 
 ## 1.4 Analyse du rapport multiqc du transcriptome  
+## D. Analyse Comparative du Nettoyage des Données Transcriptomiques (RNA-seq)
 
+Cette section évalue l'impact critique de l'étape de nettoyage (*Trimming*) en confrontant les métriques des données brutes à celles des données traitées. L'objectif est de valider que le **ratio signal/bruit** a été maximisé sans perte significative d'information biologique.
+
+### d.1. Distribution des Longueurs de Séquence (*Sequence Length Distribution*)
+Cette métrique est la signature directe de l'algorithme de nettoyage utilisé (probablement une approche *Sliding Window*).
+
+* **Avant :**
+    * **Observation :** Un pic unique et absolu à **151 pb**. Toutes les lectures ont la même longueur, indépendamment de leur qualité.
+    * **Interprétation :** C'est la sortie brute du séquenceur Illumina. Cependant, conserver des bases de mauvaise qualité en fin de lecture "juste pour garder la longueur" est contre-productif.
+
+* **Après :**
+    * **Observation :** Une distribution étalée (généralement de 30-50 pb jusqu'à 151 pb).
+    * **Analyse Rigoureuse :** L'algorithme a rogné l'extrémité 3' des lectures base par base jusqu'à ce que la qualité moyenne de la fenêtre glissante atteigne le seuil (ex: `Q20`).
+    * **Impact sur le Mapping :** Il est crucial de vérifier le **taux de survie**. Si une part importante des lectures devient trop courte (< 30-40 pb), elles deviendront *"multi-mapping"* (s'alignant à plusieurs endroits du génome) et seront rejetées par l'aligneur, entraînant une perte de puissance statistique. Ici, le maintien d'un pic majeur proche de **140-150 pb** valide que la dégradation des lectures brutes était marginale.
+
+### d.2. Qualité des Bases (*Per Sequence Quality Scores*)
+C'est le critère déterminant pour la fiabilité de l'alignement.
+
+* **Avant :**
+    * **Biais Technique :** On observe typiquement une chute des scores Phred en fin de lecture (cycles 130-151), passant souvent dans la zone orange/rouge (< Q20-Q25).
+    * **Cause :** Ce phénomène est inhérent à la chimie Illumina (désynchronisation progressive des clusters ou *"phasing"*).
+
+* **Après :**
+    * **Résultat :** La courbe doit être strictement maintenue dans la zone verte (**> Q30**, soit < 0,1% d'erreur).
+    * **Justification Scientifique :** En RNA-seq, les aligneurs *"splice-aware"* (comme STAR ou HISAT2) pénalisent fortement les mismatches. Une erreur de séquençage en fin de read peut empêcher la détection d'une jonction exon-exon ou, pire, être interprétée faussement comme un SNP (*Single Nucleotide Polymorphism*). Le nettoyage élimine ce bruit de fond, garantissant que chaque mismatch restant est biologiquement pertinent.
+
+### d.3. Contenu en Adaptateurs (*Adapter Content*)
+L'élimination des séquences techniques est un prérequis absolu.
+
+* **Avant :**
+    * **Observation :** Une élévation de la courbe (souvent > 1-5%) vers la fin des lectures.
+    * **Mécanisme :** Cela se produit lorsque la taille de l'insert d'ADNc est inférieure à la longueur de lecture (151 cycles). Le séquenceur "lit" au-delà de l'insert biologique et séquence l'adaptateur situé en 3'.
+
+* **Après :**
+    * **Validation :** La courbe doit être absolument plate (**0%**).
+    * **Conséquence :** Si ces adaptateurs n'étaient pas retirés, les reads ne s'aligneraient pas sur le génome de référence d'*E. faecium* (car le génome ne contient pas de séquences synthétiques Illumina). Le nettoyage permet de "récupérer" ces lectures pour la quantification.
+
+### d.4. Niveaux de Duplication (*Sequence Duplication Levels*) : Le Piège de l'Interprétation
+C'est ici que l'analyse doit être la plus nuancée pour ne pas confondre biais technique et réalité biologique.
+
+* **Comparaison :**
+    * On observe généralement que les niveaux de duplication restent élevés même après nettoyage.
+
+* **Interprétation Critique :**
+    * En **Génomique (DNA-seq)**, une forte duplication signifierait un biais de PCR (mauvaise librairie) qu'il faudrait retirer.
+    * En **Transcriptomique (RNA-seq)**, la duplication est **attendue et informative**. Elle reflète la dynamique d'expression des gènes. Certains transcrits (ARNr, gènes de ménage, ou gènes de virulence très exprimés) sont présents en milliers de copies dans la cellule. Retirer les doublons (*"deduplication"*) en RNA-seq serait une erreur méthodologique grave qui fausserait la quantification de l'expression différentielle.
+
+* **Conclusion sur ce point :** Le fait que le nettoyage n'ait pas drastiquement réduit la duplication est un **signe positif**. Cela signifie que nous avons conservé la redondance biologique nécessaire à l'analyse quantitative (*Count Matrix*).
+
+### d.5. Contenu en GC (*Per Sequence GC Content*)
+* **Analyse :** Le nettoyage affine la distribution GC en éliminant les lectures aberrantes (souvent des dimères d'adaptateurs qui ont un %GC spécifique).
+* La courbe post-nettoyage doit suivre une distribution quasi-gaussienne centrée sur le GC moyen du transcriptome d'*E. faecium*. Tout épaulement ou "bosse" résiduelle indiquerait une contamination (ex : ADN génomique ou autre espèce) que le trimming seul ne peut résoudre.
+
+***
+
+> **Synthèse Globale :**
+> La comparaison des multiqc des transcriptomes avant et après nettoyage démontre l'efficacité du protocole de nettoyage. Nous sommes passés d'un jeu de données brut contenant du bruit technique (adaptateurs, bases à faible confiance) à un jeu de données "propre", caractérisé par une **confiance statistique élevée (Phred > Q30)** et une intégrité biologique préservée. Ces données sont désormais aptes à être alignées pour quantifier précisément l'expression des gènes de résistance.
 
 # 2. Résultat du nettoyage avec trimmomatic 
 
