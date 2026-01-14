@@ -89,7 +89,45 @@ L'interprétation de ces résultats demande de dépasser les seuils standards de
     * Ces résultats confirment que les données PacBio ne peuvent pas être utilisées seules pour déterminer la séquence précise des gènes (risque de *frameshifts* dus aux Indels). Ils justifient l'approche **Hybride** : utiliser PacBio pour la structure globale ("charpente") et Illumina pour la précision des bases ("finition").
 
 > **Conclusion :** Bien que classés comme "médiocres" par les algorithmes standards, ces résultats sont **conformes aux attentes** pour du séquençage PacBio. La longueur exceptionnelle des lectures valide leur utilité pour résoudre l'architecture complexe du génome d'*E. faecium*, sous réserve d'une étape ultérieure de correction d'erreurs.
+
 ## 1.3 Analyse du rapport multiqc Nanopore  
+
+## C. Analyse de la Qualité des Données Nanopore (MultiQC)
+
+Cette section détaille les métriques issues du séquençage *Long Read* par technologie Oxford Nanopore Technologies (ONT), une approche basée sur la mesure des perturbations de courant électrique au passage d'une molécule d'ADN.
+
+### c.1. Description des Résultats (Constats)
+Les indicateurs de qualité présentent un profil atypique, souvent mal interprété par les outils standards comme FastQC, nécessitant une lecture prudente :
+
+* **Statistiques Générales :**
+    * **Distribution des Longueurs (*Sequence Length Distribution*) :** Contrairement à la distribution "en cloche" de PacBio, les données Nanopore montrent souvent une distribution **extrêmement étalée** (dite "à longue traîne"). On observe des lectures allant de très courtes (<500 pb) à **ultra-longues (>50-100 kb)**.
+    * **Volume :** Le nombre de lectures est généralement inférieur à Illumina, mais le rendement total en bases (*Total Bases*) est élevé grâce à la longueur moyenne importante.
+    * **Contenu GC :** Le taux de GC oscille autour de la moyenne attendue (~38%), mais avec une variance plus forte séquence par séquence que chez Illumina, reflétant le bruit de mesure inhérent au pore.
+
+* **Qualité des Bases (*Per Sequence Quality Scores*) :**
+    * **Scores Phred :** La courbe de qualité moyenne se situe généralement entre **Q10 et Q15** (soit 5% à 10% d'erreur).
+    * **Positionnelle :** Contrairement à Illumina (baisse en fin de read) ou PacBio (constant), Nanopore peut présenter des chutes de qualité irrégulières au sein même d'une lecture, correspondant à des événements de "blocage" ou de variation de vitesse de translocation dans le pore.
+
+### c.2. Interprétation Critique et Nuances
+L'analyse Nanopore révèle des opportunités et des défis distincts de PacBio :
+
+1.  **La Nuance de la Longueur "Ultra-Longue" :**
+    * Alors que PacBio est limité par la dégradation de la polymérase (~20-30kb), Nanopore peut théoriquement séquencer des fragments aussi longs que l'extraction d'ADN le permet.
+    * **Interprétation :** Les lectures ultra-longues présentes ici sont les **"Super-Scaffolds"**. Même si elles sont peu nombreuses, une seule lecture de 100 kb peut suffire à traverser un plasmide entier ou un opéron ribosomique complexe en une seule fois, validant l'architecture globale sans ambiguïté.
+
+2.  **Le Profil d'Erreur (Systématique vs Aléatoire) :**
+    * C'est ici que réside la différence majeure avec PacBio. Alors que PacBio a des erreurs aléatoires (corrigibles par couverture), Nanopore souffre de biais **systématiques**, notamment sur les **homopolymères** (ex: `AAAAA`). Le pore a du mal à distinguer 5 'A' de 6 'A'.
+    * **Impact Critique :** Cela signifie qu'une simple augmentation de la couverture *ne suffit pas toujours* à corriger ces erreurs. L'assemblage Nanopore seul risque de produire des protéines tronquées (*frameshifts*) au niveau de ces zones répétées. L'apport des données Illumina (qui gèrent parfaitement les homopolymères) est donc ici **absolument vital**.
+
+3.  **Qualité et "Pore Aging" :**
+    * La présence potentielle de lectures de très basse qualité ou très courtes en début de run peut indiquer des pores saturés ou une fragmentation de l'ADN lors de la préparation. Contrairement à FastQC qui juge cela comme un "Échec", nous l'interprétons comme une caractéristique inhérente à la physique du pore : tant que nous avons une fraction suffisante de lectures >10kb, le run est un succès pour l'assemblage.
+
+> **Conclusion :** Les données Nanopore apportent une **plus-value architecturale** supérieure à PacBio grâce aux lectures ultra-longues, capables de résoudre les structures les plus complexes. Cependant, leur profil d'erreur systématique (homopolymères) renforce la nécessité absolue d'une stratégie hybride. Ces données ne doivent pas être utilisées pour le *SNP calling* mais pour le **Scaffolding structural**.
+
+***
+
+### Synthèse Globale des 3 Technologies
+*"En conclusion de cette analyse qualité, nous disposons d'un triptyque de données complémentaires : la **précision** d'Illumina, la **régularité** de PacBio, et la **continuité** extrême de Nanopore. Cette combinaison est idéale pour reconstruire le génome complexe et multirésistant d'E. faecium."*
 
 ## 1.4 Analyse du rapport multiqc du transcriptome  
 
