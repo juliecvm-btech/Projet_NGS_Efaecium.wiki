@@ -201,7 +201,7 @@ Les métriques clés valident la robustesse de cette reconstruction, concernant 
 
 **Figure 2 : Courbe de longueur cumulative de l'assemblage (Cumulative length).** Ce graphique montre la contiguïté de l'assemblage : la quasi-totalité du génome est contenue dans le premier contig (le chromosome), suivi par une augmentation correspondant aux 6 plasmides.  
 
-# 2. Annotation fonctionnelle (PROKKA)
+# 3. Annotation fonctionnelle (PROKKA)
 L'annotation structurelle du génome assemblé a été réalisée à l'aide du pipeline Prokka pour identifier les éléments génétiques fonctionnels.
 
 L'analyse a permis de prédire un total de 3 089 séquences codantes (CDS) sur l'ensemble du génome (Chromosome + Plasmides). La détection de 18 ARNr et 70 ARNt confirme l'intégrité biologique de l'assemblage et la capacité de la souche reconstruite à assurer les fonctions de traduction, validant ainsi la qualité du génome de référence pour l'alignement ultérieur des lectures RNA-seq.  
@@ -210,49 +210,5 @@ La cartographie précise des gènes surexprimés sur l'assemblage hybride (Figur
 ![Figure 3](https://github.com/user-attachments/assets/a38d1a85-8c5d-4c3c-aec9-55f194b22cae)
 **Figure 3 :** Organisation topologique des déterminants génétiques de l'adaptation et de la virulence chez E. faecium E745. (A) Visualisation linéaire du chromosome (Contig 1) montrant l'opéron de biosynthèse des purines (purH, purD). (B) Visualisation linéaire d'une région distale du chromosome montrant le cluster de biosynthèse des pyrimidines (pyrK_2, pyrF, pyrE). (C) Carte circulaire du Plasmide 2 (31 797 pb) portant le gène de résistance à la vancomycine (vanA). Les flèches indiquent le sens de transcription des gènes.
 
-# 3. Analyse de l'assemblage du génome *de novo* avec Canu  
-
-L'exécution du pipeline Canu n'a pas permis de générer l'assemblage final (*contigs*). Comme le montre la sortie du terminal ci-dessous, le processus s'est interrompu automatiquement après l'étape de correction avec le message d'erreur : `Unitigging skipped; no corrected reads to assemble`.
-
-![Echec assemblage Canu](https://github.com/user-attachments/assets/3a2cdabf-4799-4e9f-8b2a-c951be1a6dd4)
-**Figure 1 :** Script du résultat de l'échec de l'assemblage avec Canu du génome d'E745 
-
-Cet échec technique s'explique par deux facteurs limitants :
-1.  **Une couverture de séquençage initiale insuffisante (~22x)** : Après l'étape de correction des erreurs et de nettoyage (*trimming*), la quantité de séquences de haute qualité restantes est tombée sous le seuil critique nécessaire à l'algorithme pour construire des chevauchements fiables.
-2.  **Des contraintes matérielles (Mémoire RAM)** : L'environnement d'exécution local ne dispose pas des ressources suffisantes pour utiliser des paramètres de correction plus sensibles (et donc plus coûteux en mémoire) qui auraient pu compenser la faible couverture.
-
-**Conclusion :**
-L'assemblage *de novo* n'étant pas réalisable dans ces conditions, nous utiliserons pour la suite des analyses le fichier d'assemblage validé et fourni par l'encadrement : `E754.fasta`.
-
-# 5. Évaluation de l'assemblage (QUAST)
-
-### 5.1 Résultats des métriques d'assemblage
-
-L'analyse QUAST révèle un assemblage de très haute continuité, caractérisé par un nombre réduit de fragments (contigs) et un N50 couvrant la quasi-totalité du génome principal.
-
-| Métrique | Valeur | Interprétation |
-| :--- | :--- | :--- |
-| **Nombre de contigs** | 7 | Indique un génome quasi-complet, composé probablement d'un chromosome et de 6 éléments extrachromosomiques (plasmides). |
-| **Taille totale** | 3 168 410 pb (~3.17 Mb) | Correspond à la taille attendue pour *Enterococcus faecium*. |
-| **Plus grand contig** | 2 765 010 pb | Correspond à la séquence complète du chromosome. |
-| **N50** | 2 765 010 pb | Indique une continuité parfaite du chromosome (assemblé en un seul tenant). |
-| **GC (%)** | 37.7 % | Contenu en GC typique de l'espèce *E. faecium*. |
-
-![Graph_quast_E745](https://github.com/user-attachments/assets/4e9e0eb0-3f55-4253-bd3c-b45fc503037a)
-
-**Figure 2 :** Graphique cumulatif représentant le nombre de contigs en fonction de leur longueur nécessaire pour reconstruire le génome d’E745.
-
-## 6. Discussion et Interprétation
-
-> **Problématique :** *Dans quelle mesure l'analyse bio-informatique du génome hybride d'Enterococcus faecium E745 permet-elle de valider l'architecture plasmidique complexe et le profil de multi-résistance décrit par Zhang et al. ?*
-
-L'analyse des données de séquençage, confrontée aux limitations techniques rencontrées et à la littérature (Zhang *et al.*, 2017), permet de valider la pertinence du modèle hybride sur trois points critiques :
-
-### 1. La nécessité absolue des Long Reads pour la structure génomique
-La tentative d'assemblage avortée démontre *a contrario* la complexité structurelle du génome d'*E. faecium* E745. L'échec de la reconstruction sous faible couverture confirme que les éléments répétitifs et les plasmides (vecteurs de la résistance) ne peuvent être résolus linéairement sans une profondeur de séquençage **PacBio** suffisante. La longueur des lectures validée lors du contrôle qualité (>20 kbp) est le seul levier technique capable de franchir ces zones répétées (*scaffolding*) pour théoriquement circulariser les plasmides, là où les *short reads* seuls échouent.
-
-### 2. La synergie Hybride pour la précision du Résistome
-La validation fonctionnelle des gènes de résistance (notamment le cluster *vanA*) repose sur l'intégrité de la séquence nucléotidique. Bien que la technologie PacBio apporte la continuité structurelle, son taux d'erreur intrinsèque génèrerait des décalages de phase (*frameshifts*) fatals pour l'annotation. L'excellente qualité des données **Illumina**, démontrée par nos analyses post-trimming, est donc indispensable pour "polir" l'assemblage final. C'est cette correction qui transforme une structure brute en une séquence biologiquement interprétable.
-
-### 3. Conclusion : De la technique à la validation biologique
-L'utilisation de l'assemblage consensus `E745.fasta` pour la suite du projet est donc justifiée non pas comme un simple palliatif technique, mais comme la seule représentation valide de la biologie de la souche. Ce fichier incarne la réussite de l'approche hybride préconisée par Zhang *et al.* : il combine la **géographie** du génome (position des plasmides via PacBio) avec la **précision** de l'information génétique (séquence des gènes via Illumina), permettant ainsi l'étude fiable des mécanismes de dissémination de la résistance à la vancomycine.
+# 4. Alignement et Quantification des transcrits
+La validité biologique de l'analyse RNA-seq repose sur la capacité des lectures de séquençage à correspondre fidèlement au génome de référence reconstruit. L'alignement des lectures nettoyées sur l'assemblage hybride, réalisé via l'outil Bowtie2, montre une performance excellente avec un taux d'alignement global de 98.84% pour l'échantillon représentatif (Sérum/ERR1797969). Ce taux quasi-optimal démontre la très haute qualité de l'assemblage de novo et confirme que le génome de référence couvre l'intégralité du transcriptome exprimé par la souche. Par la suite, la quantification des niveaux d'expression par FeatureCounts a permis d'attribuer les lectures aux séquences codantes (CDS) annotées. Bien que l'on note une variation naturelle entre les conditions, avec un taux d'assignation supérieur en milieu riche BHI (>85%) par rapport au milieu stressant Sérum (~63%, dû à une augmentation des transcrits intergéniques ou "NoFeatures"), la profondeur de séquençage obtenue assure une puissance statistique robuste pour l'analyse différentielle subséquente.
