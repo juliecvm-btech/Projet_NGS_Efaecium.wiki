@@ -3,7 +3,10 @@ Les analyses bio-informatiques ont été réalisées dans un environnement Linux
 # 1. Contrôle Qualité et Nettoyage des Données  
 
 ## 1.1. Évaluation de la qualité (QC)
-La qualité des lectures brutes de séquençage (reads) a été évaluée en amont de l'analyse. Les logiciels FastQC (v0.12.1) et MultiQC ont été utilisés pour générer des rapports agrégés, permettant de vérifier les scores de qualité (Phred), la teneur en GC et la présence d'adaptateurs.
+La qualité des lectures brutes de séquençage (reads) a été évaluée en amont de l'analyse. Les logiciels FastQC (v0.12.1) et MultiQC ont été utilisés pour générer des rapports agrégés, permettant de vérifier les scores de qualité (Phred), la teneur en GC et la présence d'adaptateurs.  
+* **Input :** Fichiers de lectures brutes (.fastq.gz) Illumina, PacBio et Nanopore.
+
+* **Output :** Rapports de qualité (.html).
 
 **Commande exécutée :**  
 ```
@@ -11,7 +14,10 @@ fastqc data/raw/illumina/*.fastq.gz -o results/fastqc/
 multiqc results/fastqc/ -o results/fastqc_multiqc/
 ```  
 ## 1.2. Nettoyage des lectures (Trimming)
-Afin d'éliminer les séquences de mauvaise qualité et les adaptateurs résiduels, les lectures Illumina (Paired-end) ont été traitées avec le logiciel Trimmomatic (v0.39). Les bases de qualité inférieure à un score Phred de 3 ont été coupées en début et fin de lecture, et une fenêtre glissante (Sliding Window 4:15) a été appliquée. Seules les lectures d'une longueur minimale de 36 paires de bases ont été conservées.
+Afin d'éliminer les séquences de mauvaise qualité et les adaptateurs résiduels, les lectures Illumina (Paired-end) ont été traitées avec le logiciel Trimmomatic (v0.39). Les bases de qualité inférieure à un score Phred de 3 ont été coupées en début et fin de lecture, et une fenêtre glissante (Sliding Window 4:15) a été appliquée. Seules les lectures d'une longueur minimale de 36 paires de bases ont été conservées.  
+* **Input :** Fichiers bruts Illumina R1 et R2 (.fastq.gz).
+
+* **Output :** Fichiers nettoyés pairs (.val_1.fq.gz, .val_2.fq.gz) et orphelins (.unpair).
 
 **Commande exécutée (Exemple Génomique) :**  
 ```
@@ -25,10 +31,21 @@ ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLE
 ## 2.1. Assemblage Hybride et Reconstruction
 Une stratégie d'assemblage "Super Hybride" a été adoptée pour combiner la précision des lectures courtes (Illumina) et la longueur des lectures longues (PacBio et Nanopore). L'assemblage de novo a été réalisé avec l'assembleur SPAdes (v3.15, via Conda).
 
-Suite à l'assemblage, une reconstruction manuelle a été effectuée sur l'IDE PyCharm pour concaténer et organiser les contigs correspondant au chromosome et aux 6 plasmides identifiés, aboutissant à un assemblage brut nommé `E745_Final_Genome_SuperHybrid.fasta`.
+Suite à l'assemblage, une reconstruction manuelle a été effectuée sur l'IDE PyCharm pour concaténer et organiser les contigs correspondant au chromosome et aux 6 plasmides identifiés, aboutissant à un assemblage brut nommé `E745_Final_Genome_SuperHybrid.fasta`.  
+* **Input (SPAdes) :** Reads Illumina nettoyés, Reads PacBio et Nanopore.
+
+* **Output (SPAdes) :** Contigs bruts (contigs.fasta).
+
+* **Input (PyCharm) :** Contigs bruts.
+
+* **Output (PyCharm) :** Assemblage reconstruit (E745_Final_Genome_SuperHybrid.fasta).  
 
 ## 2.2. Évaluation comparative (QUAST)
-La qualité de cet assemblage (nombre de contigs, N50, longueur totale, couverture) a été validée par rapport au génome de référence `E745.fasta` à l'aide de l'outil QUAST. Cette étape a permis de confirmer la cohérence structurelle de l'assemblage hybride avant polissage.
+La qualité des assemblages a été évaluée de manière itérative avec le logiciel QUAST. Une analyse comparative a été menée sur les différents assemblages générés (Canu seul, Illumina seul, Hybride) afin de sélectionner le meilleur candidat. Les métriques clés analysées comprenaient le N50, le L50, le nombre de contigs, la longueur totale de l'assemblage et la fraction du génome de référence couvert. Le génome de référence E745.fasta a été utilisé comme comparateur.  
+
+* **Input :** Assemblage E745_Final_Genome_SuperHybrid.fasta et Référence E745.fasta.
+
+* **Output :** Rapport d'évaluation (report.html, report.txt).  
 
 **Commande exécutée :**  
 ```
@@ -37,7 +54,11 @@ quast.py results/assemblage/assembly_superhybrid_CHR_plasmid/E745_Final_Genome_S
 -o results/evaluation_quast/quast_super_hybrid_comparison
 ```  
 ## 2.3. Polissage du Génome (Correction Pilon)
-Afin de corriger les erreurs résiduelles (Indels) inhérentes aux technologies de lectures longues, une étape de polissage a été réalisée avec le logiciel Pilon (v1.24, via Conda). Les lectures Illumina nettoyées ont été alignées sur l'assemblage brouillon (`Draft_Genome.fasta`) à l'aide de BWA-MEM (v0.7.17), puis triées avec Samtools (v1.16).
+Afin de corriger les erreurs résiduelles (Indels) inhérentes aux technologies de lectures longues, une étape de polissage a été réalisée avec le logiciel Pilon (v1.24, via Conda). Les lectures Illumina nettoyées ont été alignées sur l'assemblage brouillon (`Draft_Genome.fasta`) à l'aide de BWA-MEM (v0.7.17), puis triées avec Samtools (v1.16).  
+* **Input :** Assemblage brouillon (Draft_Genome.fasta) et Reads Illumina nettoyés.
+
+* **Output :** Génome poli final (E745_Final_Polished.fasta) et fichier des changements (.changes).  
+
 
 **Commandes exécutées :**
 ```
@@ -56,7 +77,11 @@ pilon --genome results/correction_genome_pilon/polished/Draft_Genome.fasta \
 ```  
 # 3. Annotation et Visualisation
 ## 3.1. Annotation Fonctionnelle
-L'annotation structurelle et fonctionnelle du génome final poli a été réalisée avec le logiciel Prokka (v1.14.6, via Conda). Cette étape a permis la prédiction des séquences codantes (CDS), des ARNt/ARNr et l'attribution d'identifiants uniques (Locus Tags).
+L'annotation structurelle et fonctionnelle du génome final poli a été réalisée avec le logiciel Prokka (v1.14.6, via Conda). Cette étape a permis la prédiction des séquences codantes (CDS), des ARNt/ARNr et l'attribution d'identifiants uniques (Locus Tags).  
+* **Input :** Génome poli (E745_Final_Polished.fasta).
+
+* **Output :** Fichiers d'annotation (.gff, .gbk, .fna, .faa).  
+
 
 **Commande exécutée :**  
 ```
@@ -67,13 +92,19 @@ prokka --outdir results/annotation/E745_Annotation_Final_Polished \
        results/correction_genome_pilon/polished/E745_Final_Polished.fasta
 ```  
 ## 3.2. Visualisation Génomique (SnapGene Viewer)
-Après l'annotation, les fichiers résultants (`.gff` et `.gbk`) ont été inspectés visuellement à l'aide du logiciel SnapGene Viewer. Cette visualisation a permis de vérifier la localisation des gènes d'intérêt (tels que les gènes de résistance ou les opérons métaboliques) et de confirmer leur positionnement sur le chromosome ou les plasmides respectifs.
+Après l'annotation, les fichiers résultants (`.gff` et `.gbk`) ont été inspectés visuellement à l'aide du logiciel SnapGene Viewer. Cette visualisation a permis de vérifier la localisation des gènes d'intérêt (tels que les gènes de résistance ou les opérons métaboliques) et de confirmer leur positionnement sur le chromosome ou les plasmides respectifs.  
+* **Input :** Fichiers annotés (E745_Final.gbk ou .gff).
+
+* **Output :** Visualisation graphique de la carte génétique.
 
 # 4. Analyse Transcriptomique (RNA-seq)
 L'analyse de l'expression différentielle a été menée sur 6 échantillons (3 Sérum vs 3 BHI).
 
 ## 4.1. Alignement des lectures (Mapping)
-Les lectures transcriptomiques nettoyées ont été alignées sur le génome annoté à l'aide de Bowtie2 (via Conda). Un index du génome a été construit, puis l'alignement a été effectué en mode sensible. Les fichiers ont été convertis et triés via Samtools.
+Les lectures transcriptomiques nettoyées ont été alignées sur le génome annoté à l'aide de Bowtie2 (via Conda). Un index du génome a été construit, puis l'alignement a été effectué en mode sensible. Les fichiers ont été convertis et triés via Samtools.  
+* **Input :** Génome poli (E745_Final_Polished.fasta) et Reads RNA nettoyés (.fastq.gz).
+
+* **Output :** Fichiers d'alignement binaires triés (.bam).
 
 **Commandes exécutées :**  
 ```
@@ -88,7 +119,11 @@ bowtie2 -x results/rnaseq/E745_index \
 samtools sort -o results/rnaseq/alignment/ERR1797969_Serum.bam
 ```  
 ## 4.2. Quantification de l'expression (Comptage)
-Le dénombrement des lectures par gène (CDS) a été effectué avec FeatureCounts (paquet Subread v2.0, via Conda), en utilisant le fichier d'annotation GFF généré par Prokka.
+Le dénombrement des lectures par gène (CDS) a été effectué avec FeatureCounts (paquet Subread v2.0, via Conda), en utilisant le fichier d'annotation GFF généré par Prokka.  
+* **Input :** Fichiers d'alignement (.bam) et Fichier d'annotation (.gff).
+
+* **Output :** Matrice de comptage (gene_counts.txt).  
+
 
 **Commande exécutée :**  
 ```
