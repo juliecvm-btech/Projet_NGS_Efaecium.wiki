@@ -189,13 +189,22 @@ C'est ici que l'analyse doit être la plus nuancée pour ne pas confondre biais 
 > **Synthèse Globale :**
 > La comparaison des multiqc des transcriptomes avant et après nettoyage démontre l'efficacité du protocole de nettoyage. Nous sommes passés d'un jeu de données brut contenant du bruit technique (adaptateurs, bases à faible confiance) à un jeu de données "propre", caractérisé par une **confiance statistique élevée (Phred > Q30)** et une intégrité biologique préservée. Ces données sont désormais aptes à être alignées pour quantifier précisément l'expression des gènes de résistance.
 
-# 2. Résultat du nettoyage avec trimmomatic 
+# 2. Assemblage De Novo et Annotation du Génome
+## 1. Métriques de l'assemblage hybride (QUAST)
+L'assemblage "SuperHybrid" combinant les lectures courtes (Illumina) et longues (PacBio, Nanopore) via SPAdes a produit des résultats d'une très haute contiguïté. L'analyse de qualité QUAST révèle un assemblage final composé de seulement 7 contigs pour une longueur totale de 3 165 659 pb (3,16 Mb).
 
-Les reads du transcriptome ont été nettoyé en utilisant l'adaptateur TruSeq3-PE.fa qui a donné les meilleurs résultats.
+Ce résultat est remarquablement cohérent avec l'organisation génomique décrite par Zhang et al., qui rapportent un chromosome accompagné de 6 plasmides.
 
-**Résultats du Trimming :**  
+Les métriques clés valident la robustesse de cette reconstruction, concernant le chromosome, le plus grand contig mesure 2 764 874 pb, ce qui correspond quasi-exactement à la taille du chromosome de référence de l'étude (2 765 010 pb). La Continuité se juge avec la valeur de N50 qui est de 2 764 874 pb (identique à la taille du plus grand contig) avec un L50 de 1. Cela signifie que le chromosome a été assemblé en un seul morceau continu, sans fragmentation. Enfin, la qualité des bases avec un taux de G+C de 37,70% et le nombre de "N" (bases indéterminées) par 100 kbp est de 0, ceci montre la haute qualité du consensus de séquence après polissage.
 
-A détaillé  
+(Insérez votre graphique QUAST ici)
+
+Figure 2 : Courbe de longueur cumulative de l'assemblage (Cumulative length). Ce graphique illustre la contiguïté de l'assemblage : la quasi-totalité du génome est contenue dans le premier contig (le chromosome), suivi par une augmentation mineure correspondant aux 6 plasmides.
+
+2. Annotation fonctionnelle (PROKKA)
+L'annotation structurelle du génome assemblé a été réalisée à l'aide du pipeline Prokka pour identifier les éléments génétiques fonctionnels.
+
+L'analyse a permis de prédire un total de 3 089 séquences codantes (CDS) sur l'ensemble du génome (Chromosome + Plasmides). La détection de 18 ARNr et 70 ARNt confirme l'intégrité biologique de l'assemblage et la capacité de la souche reconstruite à assurer les fonctions de traduction, validant ainsi la qualité du génome de référence pour l'alignement ultérieur des lectures RNA-seq.
 
 
 
