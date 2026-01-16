@@ -193,20 +193,22 @@ C'est ici que l'analyse doit être la plus nuancée pour ne pas confondre biais 
 ## 1. Métriques de l'assemblage hybride (QUAST)
 L'assemblage "SuperHybrid" combinant les lectures courtes (Illumina) et longues (PacBio, Nanopore) via SPAdes a produit des résultats d'une très haute contiguïté. L'analyse de qualité QUAST révèle un assemblage final composé de seulement 7 contigs pour une longueur totale de 3 165 659 pb (3,16 Mb).
 
-Ce résultat est remarquablement cohérent avec l'organisation génomique décrite par Zhang et al., qui rapportent un chromosome accompagné de 6 plasmides.
+Ce résultat est cohérent avec l'organisation génomique décrite par _Zhang et al._, qui rapportent un chromosome accompagné de 6 plasmides.
 
 Les métriques clés valident la robustesse de cette reconstruction, concernant le chromosome, le plus grand contig mesure 2 764 874 pb, ce qui correspond quasi-exactement à la taille du chromosome de référence de l'étude (2 765 010 pb). La Continuité se juge avec la valeur de N50 qui est de 2 764 874 pb (identique à la taille du plus grand contig) avec un L50 de 1. Cela signifie que le chromosome a été assemblé en un seul morceau continu, sans fragmentation. Enfin, la qualité des bases avec un taux de G+C de 37,70% et le nombre de "N" (bases indéterminées) par 100 kbp est de 0, ceci montre la haute qualité du consensus de séquence après polissage.
 
-(Insérez votre graphique QUAST ici)
+![Cumulative plot](https://github.com/user-attachments/assets/67473e5e-9905-4775-ae1e-50fe868ed0a7)
 
-Figure 2 : Courbe de longueur cumulative de l'assemblage (Cumulative length). Ce graphique illustre la contiguïté de l'assemblage : la quasi-totalité du génome est contenue dans le premier contig (le chromosome), suivi par une augmentation mineure correspondant aux 6 plasmides.
+**Figure 2 : Courbe de longueur cumulative de l'assemblage (Cumulative length).** Ce graphique montre la contiguïté de l'assemblage : la quasi-totalité du génome est contenue dans le premier contig (le chromosome), suivi par une augmentation correspondant aux 6 plasmides.  
 
-2. Annotation fonctionnelle (PROKKA)
+# 2. Annotation fonctionnelle (PROKKA)
 L'annotation structurelle du génome assemblé a été réalisée à l'aide du pipeline Prokka pour identifier les éléments génétiques fonctionnels.
 
-L'analyse a permis de prédire un total de 3 089 séquences codantes (CDS) sur l'ensemble du génome (Chromosome + Plasmides). La détection de 18 ARNr et 70 ARNt confirme l'intégrité biologique de l'assemblage et la capacité de la souche reconstruite à assurer les fonctions de traduction, validant ainsi la qualité du génome de référence pour l'alignement ultérieur des lectures RNA-seq.
+L'analyse a permis de prédire un total de 3 089 séquences codantes (CDS) sur l'ensemble du génome (Chromosome + Plasmides). La détection de 18 ARNr et 70 ARNt confirme l'intégrité biologique de l'assemblage et la capacité de la souche reconstruite à assurer les fonctions de traduction, validant ainsi la qualité du génome de référence pour l'alignement ultérieur des lectures RNA-seq.  
+La cartographie précise des gènes surexprimés sur l'assemblage hybride (Figure 3) via SnapGene Viewer met en évidence une compartimentation fonctionnelle stricte du génome d'E. faecium E745. L'analyse topologique révèle que les gènes impliqués dans le métabolisme central, notamment ceux de la biosynthèse de novo des purines et des pyrimidines, sont exclusivement portés par le chromosome et organisés en clusters compacts (Panneaux A et B). Cette architecture en opérons facilite probablement une co-régulation transcriptionnelle rapide et coordonnée, essentielle pour la survie face au stress nutritionnel du sérum. À l'opposé, la localisation du gène de résistance vanA sur un élément extrachromosomique de 31 kb (Plasmide 2, Panneau C) confirme la nature mobile de ce déterminant de virulence. Cette organisation bipartite distingue donc clairement les fonctions métaboliques de ménage, stabilisées sur le chromosome, des fonctions de résistance acquise, propices à la dissémination horizontale caractéristique des souches cliniques VRE.
 
-
+![Figure 3](https://github.com/user-attachments/assets/a38d1a85-8c5d-4c3c-aec9-55f194b22cae)
+**Figure 3 :** Organisation topologique des déterminants génétiques de l'adaptation et de la virulence chez E. faecium E745. (A) Visualisation linéaire du chromosome (Contig 1) montrant l'opéron de biosynthèse des purines (purH, purD). (B) Visualisation linéaire d'une région distale du chromosome montrant le cluster de biosynthèse des pyrimidines (pyrK_2, pyrF, pyrE). (C) Carte circulaire du Plasmide 2 (31 797 pb) portant le gène de résistance à la vancomycine (vanA). Les flèches indiquent le sens de transcription des gènes.
 
 # 3. Analyse de l'assemblage du génome *de novo* avec Canu  
 
