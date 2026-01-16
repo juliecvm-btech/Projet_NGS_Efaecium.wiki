@@ -1,95 +1,99 @@
-# Logbook
+Les analyses bio-informatiques ont été réalisées dans un environnement Linux (WSL). La majorité des logiciels (SPAdes, BWA, Samtools, Pilon, Prokka, Bowtie2, Subread) a été déployée via le gestionnaire d'environnements Conda pour assurer la gestion des dépendances. Les outils de contrôle qualité et de prétraitement (FastQC, MultiQC, Trimmomatic) ainsi que l'outil de validation d'assemblage (QUAST) ont été exécutés en installation locale standard.
 
-## Environnement de travail
-Toutes les analyses ont été réalisées sur un environnement Linux.
-Les données brutes sont stockées dans le dossier `data/raw/`.
+# 1. Contrôle Qualité et Nettoyage des Données  
 
----
+## 1.1. Évaluation de la qualité (QC)
+La qualité des lectures brutes de séquençage (reads) a été évaluée en amont de l'analyse. Les logiciels FastQC (v0.12.1) et MultiQC ont été utilisés pour générer des rapports agrégés, permettant de vérifier les scores de qualité (Phred), la teneur en GC et la présence d'adaptateurs.
 
-## Étape 1 : Contrôle Qualité des données brutes (Quality Control)
-
-**Objectif :** Vérifier la qualité des lectures de séquençage avant l'assemblage (scores Phred, contenu en adaptateurs).  
-**Logiciel utilisé :** FastQC v0.12.1  
-**Input :** fichier fastq  
-
-**Output :**  rapport html (exemple : [E745.CHR.paired_dat1_fastqc.html](https://github.com/user-attachments/files/24573033/E745.CHR.paired_dat1_fastqc.html) )
-
-### 1.1 Analyse de tous les reads du dossier raw
-
-**Commande exécutée :**
+**Commande exécutée :**  
 ```
-# Création du dossier de résultats
-mkdir -p results/fastqc 
-```
-```
-# Exemple de lancement de FastQC sur les données Illumina
-fastqc data/raw/illumina/E745.CHR.paired_dat1.fq.gz data/raw/illumina/E745.CHR.paired_dat2.fq.gz -o results/fastqc/
-```
-```
-# Lancement de Multiqc sur les rapports html
-multiqc . 
+fastqc data/raw/illumina/*.fastq.gz -o results/fastqc/
+multiqc results/fastqc/ -o results/fastqc_multiqc/
 ```  
+## 1.2. Nettoyage des lectures (Trimming)
+Afin d'éliminer les séquences de mauvaise qualité et les adaptateurs résiduels, les lectures Illumina (Paired-end) ont été traitées avec le logiciel Trimmomatic (v0.39). Les bases de qualité inférieure à un score Phred de 3 ont été coupées en début et fin de lecture, et une fenêtre glissante (Sliding Window 4:15) a été appliquée. Seules les lectures d'une longueur minimale de 36 paires de bases ont été conservées.
 
-
-## Étape 2 : Nettoyage des données (Trimming)
-
-**Objectif :** Éliminer les bases de mauvaise qualité et les éventuels adaptateurs de séquençage pour ne conserver que les données de haute fidélité. Cette étape est cruciale pour éviter les erreurs d'assemblage.   
-**Logiciel utilisé :** Trimmomatic v0.39.  
-**Input :** fichier fastq  
-**Output :** fichier fastq
-
-### 2.1 Nettoyage des reads Illumina
-
-L'analyse FastQC initiale n'ayant révélé aucune contamination significative par les adaptateurs (Adapter Content: Pass), l'étape de suppression des adaptateurs (ILLUMINACLIP) n'a pas été incluse. Seul un filtrage sur la qualité (Quality Trimming) a été appliqué.
-Les fichiers traités sont les paires de reads `dat1` et `dat2` (Illumina).
-
-**Commande exécutée :**
+**Commande exécutée (Exemple Génomique) :**  
 ```
-# Lancement de Trimmomatic en mode Paired-End (PE)
- java -jar ../software/trimmomatic/Trimmomatic-0.39/trimmomatic-0.39.jar PE -phred33 data/raw/illumina/E745.CHR.paired_dat1.fq.gz data/raw/illumina/E745.CHR.paired_dat2.fq.gz results/trimming/E745.CHR.val_1.fq.gz results/trimming/E745.CHR.unpaired_1.fq.gz results/trimming/E745.CHR.val_2.fq.gz results/trimming/E745.CHR.unpaired_2.fq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36  
-```
-
-## Étape 3 : Assemblage de novo (Canu)
-
-**Objectif :** Reconstruire la séquence génomique complète (chromosome et éléments extrachromosomiques) à partir des lectures brutes, sans utiliser de génome de référence. Cette étape vise à transformer les lectures longues (Long Reads) en séquences continues appelées "contigs".  
-**Logiciel utilisé :** Canu v2.2.  
-**Input :** fichier fastq    
-**Output :** fichier fasta
-
-### 3.1 Assemblage des reads PacBio
-
-L'exécution a été configurée pour un environnement local avec une contrainte de mémoire (12 Go) sur une capacité totale de 16Go de RAM, il est important d'ajouté une contrainte pour le logiciel afin d'éviter que toutes les ressources soient destiné à l'environnement locale et conserver pour le fonctionnement de la machine.
-
-**Commande exécutée :**
-
-```
-# Lancement de l'assemblage Canu 
-canu \
- -p efaecium \
- -d results/assemblage_canu \
- genomeSize=2.8m \
- useGrid=false \
- maxMemory=12 \
- maxThreads=4 \
- corOutCoverage=1000 \
- corMhapSensitivity=high \
- -pacbio data/raw/pacbio/*.fastq.gz
+trimmomatic PE -threads 4 \
+data/raw/illumina/E745.CHR.paired_dat1.fq.gz data/raw/illumina/E745.CHR.paired_dat2.fq.gz \
+results/trimming/genome_reads/pair/E745.CHR.val_1.fq.gz results/trimming/genome_reads/unpair/E745.CHR.unpair_1.fq.gz \
+results/trimming/genome_reads/pair/E745.CHR.val_2.fq.gz results/trimming/genome_reads/unpair/E745.CHR.unpair_2.fq.gz \
+ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 ```  
-## Étape 4 : Évaluation de l'assemblage
+# 2. Assemblage Génomique et Validation
+## 2.1. Assemblage Hybride et Reconstruction
+Une stratégie d'assemblage "Super Hybride" a été adoptée pour combiner la précision des lectures courtes (Illumina) et la longueur des lectures longues (PacBio et Nanopore). L'assemblage de novo a été réalisé avec l'assembleur SPAdes (v3.15, via Conda).
 
-**Objectif :** Caractériser les métriques de l'assemblage fourni (taille totale, nombre de contigs, N50) afin de valider sa qualité et sa continuité avant de l'utiliser comme référence pour l'annotation et l'alignement des reads.  
-**Logiciel utilisé :** QUAST v5.3.0  
-**Input :** fichier fasta (E754.fasta)  
-**Output :** rapport htlm [report.html](https://github.com/user-attachments/files/24450830/report.html)
+Suite à l'assemblage, une reconstruction manuelle a été effectuée sur l'IDE PyCharm pour concaténer et organiser les contigs correspondant au chromosome et aux 6 plasmides identifiés, aboutissant à un assemblage brut nommé `E745_Final_Genome_SuperHybrid.fasta`.
 
-### 4.1 Analyse des métriques d'assemblage
+## 2.2. Évaluation comparative (QUAST)
+La qualité de cet assemblage (nombre de contigs, N50, longueur totale, couverture) a été validée par rapport au génome de référence `E745.fasta` à l'aide de l'outil QUAST. Cette étape a permis de confirmer la cohérence structurelle de l'assemblage hybride avant polissage.
 
-Suite aux limitations matérielles rencontrées lors de l'assemblage local, l'évaluation a été réalisée sur le fichier d'assemblage validé fourni par l'encadrement (`E754.canu.contigs.fasta`). L'outil QUAST a été utilisé pour générer un rapport de qualité sans référence externe, permettant d'identifier la structure du génome (chromosome unique et plasmides potentiels).
+**Commande exécutée :**  
+```
+quast.py results/assemblage/assembly_superhybrid_CHR_plasmid/E745_Final_Genome_SuperHybrid.fasta \
+-r data/reference/E745.fasta \
+-o results/evaluation_quast/quast_super_hybrid_comparison
+```  
+## 2.3. Polissage du Génome (Correction Pilon)
+Afin de corriger les erreurs résiduelles (Indels) inhérentes aux technologies de lectures longues, une étape de polissage a été réalisée avec le logiciel Pilon (v1.24, via Conda). Les lectures Illumina nettoyées ont été alignées sur l'assemblage brouillon (`Draft_Genome.fasta`) à l'aide de BWA-MEM (v0.7.17), puis triées avec Samtools (v1.16).
 
-**Commande exécutée :**
+**Commandes exécutées :**
+```
+# 1. Alignement
+bwa index results/correction_genome_pilon/polished/Draft_Genome.fasta
+bwa mem results/correction_genome_pilon/polished/Draft_Genome.fasta \
+    results/trimming/genome_reads/pair/ALL_Illumina_R1.fq.gz \
+    results/trimming/genome_reads/pair/ALL_Illumina_R2.fq.gz | \
+samtools sort -o results/correction_genome_pilon/polished/mapping_ALL_for_pilon.bam
 
-```bash
-# Lancement de l'analyse QUAST sur l'assemblage fourni
-# Les résultats sont stockés dans le dossier 'results/quast_evaluation'
-quast data/references/E754.fasta -o results/quast_evaluation
+# 2. Correction 
+pilon --genome results/correction_genome_pilon/polished/Draft_Genome.fasta \
+      --frags results/correction_genome_pilon/polished/mapping_ALL_for_pilon.bam \
+      --output E745_Final_Polished --outdir results/correction_genome_pilon/polished/ \
+      --changes --fix all
+```  
+# 3. Annotation et Visualisation
+## 3.1. Annotation Fonctionnelle
+L'annotation structurelle et fonctionnelle du génome final poli a été réalisée avec le logiciel Prokka (v1.14.6, via Conda). Cette étape a permis la prédiction des séquences codantes (CDS), des ARNt/ARNr et l'attribution d'identifiants uniques (Locus Tags).
+
+**Commande exécutée :**  
+```
+prokka --outdir results/annotation/E745_Annotation_Final_Polished \
+       --prefix E745_Final \
+       --kingdom Bacteria \
+       --locustag MJEHNMBL \
+       results/correction_genome_pilon/polished/E745_Final_Polished.fasta
+```  
+## 3.2. Visualisation Génomique (SnapGene Viewer)
+Après l'annotation, les fichiers résultants (`.gff` et `.gbk`) ont été inspectés visuellement à l'aide du logiciel SnapGene Viewer. Cette visualisation a permis de vérifier la localisation des gènes d'intérêt (tels que les gènes de résistance ou les opérons métaboliques) et de confirmer leur positionnement sur le chromosome ou les plasmides respectifs.
+
+# 4. Analyse Transcriptomique (RNA-seq)
+L'analyse de l'expression différentielle a été menée sur 6 échantillons (3 Sérum vs 3 BHI).
+
+## 4.1. Alignement des lectures (Mapping)
+Les lectures transcriptomiques nettoyées ont été alignées sur le génome annoté à l'aide de Bowtie2 (via Conda). Un index du génome a été construit, puis l'alignement a été effectué en mode sensible. Les fichiers ont été convertis et triés via Samtools.
+
+**Commandes exécutées :**  
+```
+# Indexation
+bowtie2-build results/correction_genome_pilon/polished/E745_Final_Polished.fasta results/rnaseq/E745_index
+
+# Alignement (Exemple)
+bowtie2 -x results/rnaseq/E745_index \
+        -1 results/trimming/transcriptome_reads/pair/ERR69.val_1.fastq.gz \
+        -2 results/trimming/transcriptome_reads/pair/ERR69.val_2.fastq.gz \
+        -p 4 --very-sensitive-local | \
+samtools sort -o results/rnaseq/alignment/ERR1797969_Serum.bam
+```  
+## 4.2. Quantification de l'expression (Comptage)
+Le dénombrement des lectures par gène (CDS) a été effectué avec FeatureCounts (paquet Subread v2.0, via Conda), en utilisant le fichier d'annotation GFF généré par Prokka.
+
+**Commande exécutée :**  
+```
+featureCounts -T 4 -p -t CDS -g ID \
+-a results/annotation/E745_Annotation_Final_Polished/E745_Final.gff \
+-o results/rnaseq/counts/gene_counts.txt \
+results/rnaseq/alignment/*.bam
 ```
