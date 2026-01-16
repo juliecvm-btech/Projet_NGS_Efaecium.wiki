@@ -219,7 +219,8 @@ L'analyse statistique réalisée avec le package DESeq2 a permis de quantifier l
 ![volcano plot](https://github.com/user-attachments/assets/d688fe29-a8a4-403f-aa7c-9190bae85f70)  
 **Figure 5 : Volcano Plot illustrant la régulation différentielle globale.** Chaque point représente un gène. L'axe des abscisses (x) indique l'intensité du changement (Log2 Fold Change) : les points à droite (positifs) sont surexprimés en Sérum. L'axe des ordonnées (y) indique la significativité statistique (-Log10 P-value).  
 
-**Induction des voies de biosynthèse et réponse au stress**
+**Induction des voies de biosynthèse et réponse au stress**  
+
 L'examen approfondi des gènes les plus surexprimés confirme clairement les mécanismes d'adaptation nutritionnelle décrits dans la littérature. Conformément aux observations de Zhang et al., la réponse majeure de la bactérie réside dans l'activation du métabolisme des nucléotides pour compenser la pauvreté du sérum en précurseurs libres.
 
 Comme le détaille le Tableau 5, l'induction la plus marquée concerne l'opéron de biosynthèse des purines, avec des gènes comme purD et purH affichant des facteurs de régulation (Log2 Fold Change) supérieurs à 7, ce qui correspond à une surexpression de plus de 128 fois par rapport à la condition contrôle. Cette augmentation massive suggère que la synthèse de novo des purines constitue le facteur limitant principal pour la croissance bactérienne dans le sang. Parallèlement, la voie de biosynthèse des pyrimidines est également sollicitée, comme en témoigne l'induction significative, bien que plus modérée, du cluster pyr (pyrK_2, pyrF, pyrE). Cette régulation coordonnée assure à la bactérie un stock intracellulaire équilibré de nucléotides, indispensable à la réplication de son ADN et à la transcription de ses ARNm en milieu carencé.
