@@ -131,4 +131,37 @@ featureCounts -T 4 -p -t CDS -g ID \
 -a results/annotation/E745_Annotation_Final_Polished/E745_Final.gff \
 -o results/rnaseq/counts/gene_counts.txt \
 results/rnaseq/alignment/*.bam
+```  
+
+## 4.3. Analyse Statistique Différentielle
+L'analyse de l'expression différentielle des gènes a été codée et exécutée dans l'interface RStudio (environnement R), en utilisant le package DESeq2 (Bioconductor). Cet outil utilise un modèle basé sur la distribution binomiale négative pour estimer la dispersion biologique et tester la significativité statistique des changements d'expression (Test de Wald). Il effectue au préalable une normalisation interne (méthode des size factors) pour corriger les biais liés à la profondeur de séquençage et à la composition de la librairie.
+
+* Input : Matrice de comptage brute (`gene_counts.txt`) générée par FeatureCounts.
+
+* Output : Tableau des gènes différentiellement exprimés (avec Log2 Fold Change et P-value ajustée) et graphiques de visualisation (Volcano Plot).  
+```
+library(DESeq2)
+library(ggplot2)
+
+# 1. Importation de la matrice et définition des conditions
+countData <- read.table("results/rnaseq/counts/gene_counts.txt", header=TRUE, row.names=1)
+colData <- data.frame(row.names=colnames(countData), condition=factor(c(rep("Serum",3), rep("BHI",3))))
+
+# 2. Exécution du pipeline statistique DESeq2
+dds <- DESeqDataSetFromMatrix(countData = countData, colData = colData, design = ~ condition)
+dds <- DESeq(dds)
+res <- results(dds, contrast=c("condition", "Serum", "BHI"))
+
+# 3. Génération du Volcano Plot
+# Création d'une colonne pour colorer les gènes significatifs (padj < 0.05)
+res_df <- as.data.frame(res)
+res_df$Significatif <- ifelse(res_df$padj < 0.05 & abs(res_df$log2FoldChange) > 1, "Oui", "Non")
+
+ggplot(res_df, aes(x=log2FoldChange, y=-log10(padj), color=Significatif)) +
+  geom_point() +
+  theme_minimal() +
+  labs(title="Volcano Plot : Sérum vs BHI")
+
+# 4. Exportation des résultats finaux
+write.csv(res_df, file="Resultats_Efaecium_Serum_vs_BHI.csv")
 ```
