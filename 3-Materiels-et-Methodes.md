@@ -136,9 +136,9 @@ results/rnaseq/alignment/*.bam
 ## 4.3. Analyse Statistique Différentielle
 L'analyse de l'expression différentielle des gènes a été codée et exécutée dans l'interface RStudio (environnement R), en utilisant le package DESeq2 (Bioconductor). Cet outil utilise un modèle basé sur la distribution binomiale négative pour estimer la dispersion biologique et tester la significativité statistique des changements d'expression (Test de Wald). Il effectue au préalable une normalisation interne (méthode des size factors) pour corriger les biais liés à la profondeur de séquençage et à la composition de la librairie.
 
-* Input : Matrice de comptage brute (`gene_counts.txt`) générée par FeatureCounts.
+* **Input :** Matrice de comptage brute (`gene_counts.txt`) générée par FeatureCounts.
 
-* Output : Tableau des gènes différentiellement exprimés (avec Log2 Fold Change et P-value ajustée) et graphiques de visualisation (Volcano Plot).  
+* **Output :** Tableau des gènes différentiellement exprimés (avec Log2 Fold Change et P-value ajustée) et graphiques de visualisation (Volcano Plot).  
 ```
 library(DESeq2)
 library(ggplot2)
