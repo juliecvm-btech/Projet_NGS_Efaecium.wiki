@@ -1,4 +1,4 @@
-# Projet de Génomique : Assemblage de Enterococcus faecium
+# Étude d'Enterococcus _faecium_
 
 **Étudiante :** Julie Van Meer, Alix Badoix, Nourine Faiz
 **Année :** 2025-2026
