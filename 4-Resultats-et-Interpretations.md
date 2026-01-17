@@ -40,13 +40,7 @@ L'analyse de ces indicateurs permet de tirer plusieurs conclusions critiques pou
 > **Conclusion :** Les données brutes Illumina sont d'une qualité optimale. Elles constituent un jeu de données fiable pour assurer la correction des erreurs des données PacBio et la validation précise des gènes de résistance.
 
 ## 1.2 Analyse du rapport multiqc PacBio (Long Reads)
-Le rapport multiqc de PacBio présente un profil caractéristique des technologies "Long Read". PacBio est utilisé pour des longs reads. Cette technologie produit plus d'erreurs de séquençage, mais nous ne cherchons pas la précision exacte. Le but est de séquencer le génome en entier pour assembler les régions répétées :
-* **Qualité des bases :** Les scores sont faibles (moyenne ~Q12), ce qui est attendu pour cette technologie. Les nombreuses "erreurs" signalées par FastQC sont dues au bruit de fond aléatoire du séquençage PacBio.
-* **Distribution des longueurs :** Les lectures atteignent plus de 20 kbp, ce qui permettra de franchir les zônes répétées et d'assurer la continuité de l'assemblage (contiguité).
-
-La qualité des données est de très bonne qualité, le séquençage avec la technologie illumina s'est déroulé correctement. Effectivement, illumina est performant et fiable sur des shorts reads. Cependant, la qualité des données avec PacBio est plus faible, mais il s'agit de très longs reads, ce qui est plutôt normal. Le taux d'erreur en général avec PacBio est entre 10 et 15%.
-La cause des faibles scores PacBio est intrinsèque à la physique du séquençage en molécule unique, c'est-à-dire le bruit du signal.
-La combinaison des deux technologies est nécessaire car sans PacBio, le génome serait assemblé mais rempli de frameshifts, c'est pourquoi illumina est utilisé pour corriger la séquence finale.
+Le rapport multiqc de PacBio présente un profil caractéristique des technologies "Long Read". PacBio est utilisé pour des longs reads. Cette technologie produit plus d'erreurs de séquençage, mais nous ne cherchons pas la précision exacte. Le but est de séquencer le génome en entier pour assembler les régions répétées.
 
 ## B. Analyse de la Qualité des Données Brutes PacBio (MultiQC)
 
@@ -83,6 +77,10 @@ L'interprétation de ces résultats demande de dépasser les seuils standards de
 
 3.  **Nécessité d'une Stratégie Hybride :**
     * Ces résultats confirment que les données PacBio ne peuvent pas être utilisées seules pour déterminer la séquence précise des gènes (risque de *frameshifts* dus aux Indels). Ils justifient l'approche **Hybride** : utiliser PacBio pour la structure globale ("charpente") et Illumina pour la précision des bases ("finition").
+
+La qualité des données est de très bonne qualité, le séquençage avec la technologie illumina s'est déroulé correctement. Effectivement, illumina est performant et fiable sur des shorts reads. Cependant, la qualité des données avec PacBio est plus faible, mais il s'agit de très longs reads, ce qui est plutôt normal. Le taux d'erreur en général avec PacBio est entre 10 et 15%.
+La cause des faibles scores PacBio est intrinsèque à la physique du séquençage en molécule unique, c'est-à-dire le bruit du signal.
+La combinaison des deux technologies est nécessaire car sans PacBio, le génome serait assemblé mais rempli de frameshifts, c'est pourquoi illumina est utilisé pour corriger la séquence finale.
 
 > **Conclusion :** Bien que classés comme "médiocres" par les algorithmes standards, ces résultats sont **conformes aux attentes** pour du séquençage PacBio. La longueur exceptionnelle des lectures valide leur utilité pour résoudre l'architecture complexe du génome d'_E.faecium_, sous réserve d'une étape ultérieure de correction d'erreurs.
 
