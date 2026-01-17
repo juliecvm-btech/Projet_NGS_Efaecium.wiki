@@ -1,6 +1,6 @@
 * [Accueil](Home)
 * [1. Résumé de l'article](1-Resume-Article)
-* [2. Plan du Projet](2-Plan-Workflow)
+* [2. Plan-Workflow](2-Plan-Workflow)
 * [3. Matériels et Méthodes](3-Materiels-et-Methodes)
 * [4. Résultats et Interprétations](4-Resultats-et-Interpretations)
 * [5. Conclusion](5-Conclusion)
