@@ -40,7 +40,7 @@ L'analyse de ces indicateurs permet de tirer plusieurs conclusions critiques pou
 > **Conclusion :** Les données brutes Illumina sont d'une qualité optimale. Elles constituent un jeu de données fiable pour assurer la correction des erreurs des données PacBio et la validation précise des gènes de résistance.
 
 ## 1.2 Analyse du rapport multiqc PacBio (Long Reads)
-Le rapport du fichier `E754.CHR` présente un profil caractéristique des technologies "Long Read". PacBio est utilisé pour des longs reads. Cette technologie produit plus d'erreurs de séquençage, mais nous ne cherchons pas la précision exacte. Le but est de séquencer le génome en entier pour assembler les régions répétées :
+Le rapport multiqc de PacBio présente un profil caractéristique des technologies "Long Read". PacBio est utilisé pour des longs reads. Cette technologie produit plus d'erreurs de séquençage, mais nous ne cherchons pas la précision exacte. Le but est de séquencer le génome en entier pour assembler les régions répétées :
 * **Qualité des bases :** Les scores sont faibles (moyenne ~Q12), ce qui est attendu pour cette technologie. Les nombreuses "erreurs" signalées par FastQC sont dues au bruit de fond aléatoire du séquençage PacBio.
 * **Distribution des longueurs :** Les lectures atteignent plus de 20 kbp, ce qui permettra de franchir les zônes répétées et d'assurer la continuité de l'assemblage (contiguité).
 
