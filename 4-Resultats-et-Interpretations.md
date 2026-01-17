@@ -9,8 +9,6 @@ Transcriptome après nettoyage : [multiqc_report.html](https://github.com/user-a
 
 ## 1.1 Analyse du rapport multiqc Illumina (Short Reads)
 
-Les rapports FastQC des fichiers `E745.CHR.paired_dat1` et `dat2` montrent une excellente qualité globale.
-
 ## A. Analyse de la Qualité des Données Brutes Illumina (MultiQC)
 
 ### a.1. Description des Résultats (Constats)
