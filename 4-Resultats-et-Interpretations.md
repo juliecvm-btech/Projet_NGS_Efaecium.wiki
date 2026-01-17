@@ -10,8 +10,6 @@ Transcriptome après nettoyage : [multiqc_report.html](https://github.com/user-a
 ## 1.1 Analyse du rapport multiqc Illumina (Short Reads)
 
 Les rapports FastQC des fichiers `E745.CHR.paired_dat1` et `dat2` montrent une excellente qualité globale.
-* **Qualité des bases (Phred Score) :** Les scores restent supérieurs à Q30 (1 erreur pour 1000 bases) sur l'ensemble des 150 nucléotides. Aucune chute significative n'est observée en fin de lecture.
-* **Contenu en adaptateurs :** Aucun adaptateur résiduel n'a été détecté automatiquement par FastQC.
 
 ## A. Analyse de la Qualité des Données Brutes Illumina (MultiQC)
 
