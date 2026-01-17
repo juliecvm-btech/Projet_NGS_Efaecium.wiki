@@ -19,6 +19,6 @@ Ce projet étudie l'adaptation de la souche clinique Enterococcus faecium E745 a
 * Identifier les gènes différentiellement exprimés entre le milieu BHI et le Sérum pour comprendre la réponse au stress (DESeq2, R).  
 
 ## Problématique :
-Comment l'approche de génomique intégrative, couplant l'assemblage de novo à l'analyse transcriptomique (RNA-seq), permet-elle de caractériser l'architecture génomique d'E. faecium E745 et de décrypter ses mécanismes d'adaptation et de virulence dans le sérum humain ?
+Comment l'association de l'assemblage de novo et de l'analyse transcriptomique (RNA-seq) permet-elle de caractériser l'architecture génomique d'E. faecium E745 et de décrypter ses mécanismes d'adaptation et de virulence dans le sérum humain ?
 
 
