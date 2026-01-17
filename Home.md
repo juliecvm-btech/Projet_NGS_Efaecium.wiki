@@ -5,19 +5,20 @@
 **Université :** ESTBB - École Supérieure de Biologie-Biochimie-Biotechnologies
 
 ## Contexte du Projet
-L'objectif est de réaliser l'assemblage *de novo* du génome de la souche clinique *Enterococcus faecium* E745 (résistante à la vancomycine) en reproduisant la démarche scientifique de Zhang *et al.* (2017).
+Ce projet étudie l'adaptation de la souche clinique Enterococcus faecium E745 au sérum humain via une approche de génomique intégrative. Un assemblage hybride de novo (Illumina/PacBio/Nanopore) a d'abord permis de reconstruire un génome de référence complet, constitué d'un chromosome et de six plasmides, validant l'architecture complexe décrite par Zhang _et al._ (2017). L'analyse transcriptomique comparative (RNA-seq : Sérum vs BHI) a ensuite révélé une reprogrammation métabolique majeure en condition de stress. Les résultats mettent en évidence l'induction critique des voies de biosynthèse des nucléotides (pur, pyr) et l'activation en parallèle du gène de résistance vanA, soulignant le lien étroit entre adaptation nutritionnelle et virulence chez ce pathogène opportuniste.
 
 ## Objectifs
-* Résumer l'article de Zhang *et al.*
-* Analyser la qualité des données de séquençage (Illumina et PacBio).
-* Réaliser un assemblage hybride ou short-read.
-* Évaluer la qualité de l'assemblage (N50, complétude).
-* Identifier les plasmides et les gènes de résistance.
+* Analyser la qualité des données brutes de séquençage (FastQC, Trimmomatic).
+
+* Réaliser un assemblage hybride performant pour reconstituer le chromosome et les plasmides (SPAdes).
+
+* Annoter le génome pour identifier les gènes codants et les facteurs de résistance (Prokka, Abricate).
+
+* Aligner et quantifier les données transcriptomiques sur ce nouveau génome de référence (Bowtie2, FeatureCounts).
+
+* Identifier les gènes différentiellement exprimés entre le milieu BHI et le Sérum pour comprendre la réponse au stress (DESeq2, R).  
 
 ## Problématique :
-Dans quelle mesure l'analyse bio-informatique du génome hybride d'Enterococcus faecium E745 permet-elle de valider l'architecture plasmidique complexe et le profil de multi-résistance décrit par Zhang et al. ?
+Comment l'approche de génomique intégrative, couplant l'assemblage de novo à l'analyse transcriptomique (RNA-seq), permet-elle de caractériser l'architecture génomique d'E. faecium E745 et de décrypter ses mécanismes d'adaptation et de virulence dans le sérum humain ?
 
-## Données utilisées
-Les données brutes proviennent d'un séquençage hybride :
-* **Illumina (Short reads)** : Pour la précision des bases.
-* **PacBio (Long reads)** : Pour la structure globale du génome.
+
