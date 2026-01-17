@@ -227,7 +227,9 @@ Comme le détaille le Tableau 5, l'induction la plus marquée concerne l'opéron
 
 **Tableau 1 :**  Surexpression des gènes clés du métabolisme et de la résistance.  
 
-![Tableau gène](https://github.com/user-attachments/assets/deea7035-22cd-4803-a096-e0027e49f40c)  
+![Tableau gène](https://github.com/user-attachments/assets/3b0c9ed5-feed-4ae2-96c0-d5e84bb39932) 
+
+
   
 Au-delà du métabolisme central, notre analyse met en évidence un lien intéressant entre le stress environnemental et la virulence. Le gène vanA, responsable de la résistance à la vancomycine et situé sur le Plasmide 2, est significativement surexprimé (+1,52) en présence de sérum, et ce même en l'absence de pression antibiotique. Ce résultat suggère que l'environnement sanguin agit comme un signal de danger global, plaçant la bactérie dans un état de vigilance accrue ("priming"). Cette co-activation du métabolisme de survie et des déterminants de résistance pourrait expliquer la difficulté de traiter les bactériémies à E._faecium_, la bactérie étant déjà pré-adaptée pour résister aux agressions extérieures.
 
