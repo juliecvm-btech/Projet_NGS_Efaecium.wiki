@@ -127,7 +127,7 @@ L'analyse Nanopore révèle des opportunités et des défis distincts de PacBio 
 ***
 
 ### Synthèse Globale des 3 Technologies
-*"En conclusion de cette analyse qualité, nous disposons d'un triptyque de données complémentaires : la **précision** d'Illumina, la **régularité** de PacBio, et la **continuité** extrême de Nanopore. Cette combinaison est idéale pour reconstruire le génome complexe et multirésistant d'_E.faecium_.
+En conclusion de cette analyse qualité, nous disposons d'un triptyque de données complémentaires : la **précision** d'Illumina, la **régularité** de PacBio, et la **continuité** extrême de Nanopore. Cette combinaison est idéale pour reconstruire le génome complexe et multirésistant d'_E.faecium_.
 
 ## 1.4 Analyse du rapport multiqc du transcriptome  
 ## D. Analyse Comparative du Nettoyage des Données Transcriptomiques (RNA-seq)
