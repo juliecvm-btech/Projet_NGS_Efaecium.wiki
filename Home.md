@@ -1,4 +1,4 @@
-# Étude d'Enterococcus _faecium_
+# Projet de génomique : Étude d'Enterococcus _faecium_
 
 **Étudiante :** Julie Van Meer, Alix Badoix, Nourine Faiz
 **Année :** 2025-2026
@@ -19,6 +19,6 @@ Ce projet étudie l'adaptation de la souche clinique Enterococcus faecium E745 a
 * Identifier les gènes différentiellement exprimés entre le milieu BHI et le Sérum pour comprendre la réponse au stress (DESeq2, R).  
 
 ## Problématique :
-**Comment l'association de l'assemblage de novo et de l'analyse transcriptomique permet-elle de caractériser l'architecture génomique d'E. faecium E745 et de décrypter ses mécanismes d'adaptation et de virulence dans le sérum humain ?**
+**Comment l'association de l'assemblage de novo et de l'analyse transcriptomique permet-elle de caractériser l'architecture génomique d'E._faecium_ E745 et de décrypter ses mécanismes d'adaptation et de virulence dans le sérum humain ?**
 
 
