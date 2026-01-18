@@ -5,7 +5,7 @@
 **Université :** ESTBB - École Supérieure de Biologie-Biochimie-Biotechnologies
 
 ## Contexte du Projet
-Ce projet étudie l'adaptation de la souche clinique Enterococcus faecium E745 au sérum humain via une approche de génomique intégrative. Un assemblage hybride de novo (Illumina/PacBio/Nanopore) a d'abord permis de reconstruire un génome de référence complet, constitué d'un chromosome et de six plasmides, validant l'architecture complexe décrite par Zhang _et al._ (2017). L'analyse transcriptomique comparative (RNA-seq : Sérum vs BHI) a ensuite révélé une reprogrammation métabolique majeure en condition de stress. Les résultats mettent en évidence l'induction critique des voies de biosynthèse des nucléotides (pur, pyr) et l'activation en parallèle du gène de résistance vanA, soulignant le lien étroit entre adaptation nutritionnelle et virulence chez ce pathogène opportuniste.
+Ce projet étudie l'adaptation de la souche clinique Enterococcus _faecium_ E745 au sérum humain via une approche de génomique intégrative. Un assemblage hybride de novo (Illumina/PacBio/Nanopore) a d'abord permis de reconstruire un génome de référence complet, constitué d'un chromosome et de six plasmides, validant l'architecture complexe décrite par Zhang _et al._ (2017). L'analyse transcriptomique comparative (RNA-seq : Sérum vs BHI) a ensuite révélé une reprogrammation métabolique majeure en condition de stress. Les résultats mettent en évidence l'induction critique des voies de biosynthèse des nucléotides (pur, pyr) et l'activation en parallèle du gène de résistance vanA, soulignant le lien étroit entre adaptation nutritionnelle et virulence chez ce pathogène opportuniste.
 
 ## Objectifs
 * Analyser la qualité des données brutes de séquençage (FastQC, Trimmomatic).
